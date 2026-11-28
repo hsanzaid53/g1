@@ -5,7 +5,7 @@ window.G1HubData = {
   site: {
     groupName: "G1 HUB",
     tagline: "منصة طلبة التمريض",
-    ownerName: "حسن زايد حياوي",
+    ownerName: "حسن زيد حياوي",
     ownerRole: "مهندس برمجيات وطالب تمريض",
     social: {
       instagram: "fla7m0",
