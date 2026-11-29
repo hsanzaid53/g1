@@ -140,7 +140,23 @@ window.G1HubData = {
         }
       ]
     },
-    { id: "biochemistry", name: "الكيمياء الحياتية", description: "التفاعلات الكيميائية في الجسم", icon: "biochemistry", color: "#a07853", lectures: [] },
+    {
+      id: "biochemistry",
+      name: "الكيمياء الحياتية",
+      description: "التفاعلات الكيميائية في الجسم",
+      icon: "biochemistry",
+      color: "#a07853",
+      lectures: [
+        {
+          number: 1,
+          title: "المحاضرة الأولى - Carbohydrates",
+          type: "PDF",
+          isNew: true,
+          url: "files/Biochemistry/Biochemistry-Lecture-1-Carbohydrates.pdf",
+          downloadName: "Biochemistry-Lecture-1-Carbohydrates.pdf"
+        }
+      ]
+    },
     {
       id: "fundamentals-of-nursing",
       name: "أساسيات التمريض",
