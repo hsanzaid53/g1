@@ -38,6 +38,16 @@ svg { width: 1em; height: 1em; display: block; }
 
 .home-page { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; overflow-x: hidden; background: radial-gradient(ellipse at 9% 10%, rgba(186,220,204,.18), transparent 31%), radial-gradient(ellipse at 92% 88%, rgba(198,223,218,.2), transparent 32%), var(--paper); }
 .home-main { width: min(1120px, calc(100% - 48px)); flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto; padding-block: 17px 19px; }
+.new-lecture-announcement { width: 100%; display: grid; grid-template-columns: 44px minmax(0,1fr) auto; align-items: center; gap: 14px; margin-bottom: 22px; padding: 14px 17px; background: linear-gradient(115deg, #fff 45%, #edf7f1); border: 1px solid #d5e8dd; border-radius: 17px 17px 17px 6px; box-shadow: 0 8px 22px rgba(30,66,60,.06), inset 0 1px 0 rgba(255,255,255,.95); }
+.announcement-icon { width: 42px; height: 42px; display: grid; place-items: center; color: #397e6e; background: #e8f4ed; border: 1px solid #d7eade; border-radius: 13px 13px 13px 5px; }
+.announcement-icon svg { width: 31px; height: 31px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.announcement-copy { min-width: 0; display: grid; gap: 1px; }
+.announcement-copy .eyebrow { margin: 0; color: #548675; font-size: 8px; }
+.announcement-copy h2 { margin: 0; color: #234b43; font-size: 14px; font-weight: 800; line-height: 1.6; }
+.announcement-copy > p:last-child { margin: 0; color: #718a80; font-size: 9px; line-height: 1.7; }
+.announcement-link { min-height: 37px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 13px; color: #fff; background: #397e6e; border: 1px solid #327262; border-radius: 10px 10px 10px 4px; box-shadow: 0 5px 12px rgba(41,104,81,.13); font-size: 9px; font-weight: 800; text-decoration: none; white-space: nowrap; transition: background .18s, transform .18s, box-shadow .18s; }
+.announcement-link:hover { background: #2f6c5d; box-shadow: 0 7px 16px rgba(41,104,81,.2); transform: translateY(-1px); }
+.announcement-link svg { width: 15px; height: 15px; transform: rotate(180deg); stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .course-section { width: 100%; }
 .section-heading, .inner-section-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
 .compact-heading { margin-bottom: 13px; }
@@ -132,7 +142,9 @@ svg { width: 1em; height: 1em; display: block; }
 .lecture-row { min-height: 66px; display: grid; grid-template-columns: 40px minmax(0,1fr) auto; align-items: center; gap: 12px; padding: 10px 13px; background: rgba(255,255,255,.83); border: 1px solid #e0ebe5; border-radius: 13px 13px 13px 5px; box-shadow: 0 4px 14px rgba(30,66,60,.035); }
 .lecture-number { width: 34px; height: 34px; display: grid; place-items: center; color: #49786f; background: #eaf4ef; border: 1px solid #d9e9e1; border-radius: 10px 10px 10px 4px; font-size: 10px; font-weight: 800; direction: ltr; }
 .lecture-details { min-width: 0; display: grid; gap: 2px; }
+.lecture-title-line { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
 .lecture-details strong { overflow-wrap: anywhere; color: #29484a; font-size: 11px; font-weight: 700; line-height: 1.7; }
+.lecture-new-badge { display: inline-flex; align-items: center; padding: 2px 7px; color: #296d55; background: #e8f5ec; border: 1px solid #cfe6d6; border-radius: 999px; font-size: 8px; font-weight: 800; line-height: 1.5; white-space: nowrap; }
 .lecture-details small { color: #8a9a96; font-size: 8px; line-height: 1.6; }
 .lecture-open { width: 31px; height: 31px; display: grid; place-items: center; color: #3d7b6e; background: #eff7f3; border: 1px solid #dfede5; border-radius: 9px 9px 9px 3px; transition: background .18s, color .18s; }
 .lecture-open:hover { color: #fff; background: #3d7b6e; }
@@ -287,6 +299,13 @@ svg { width: 1em; height: 1em; display: block; }
   .brand-copy small { font-size: 8px; }
   .header-note-link, .back-link { min-height: 33px; padding: 6px 9px; font-size: 9px; }
   .home-main { align-items: flex-start; padding-block: 19px 25px; }
+  .new-lecture-announcement { grid-template-columns: 36px minmax(0,1fr); gap: 10px; margin-bottom: 18px; padding: 12px; border-radius: 14px 14px 14px 5px; }
+  .announcement-icon { width: 35px; height: 35px; border-radius: 11px 11px 11px 4px; }
+  .announcement-icon svg { width: 27px; height: 27px; }
+  .announcement-copy .eyebrow { font-size: 7px; }
+  .announcement-copy h2 { font-size: 12px; }
+  .announcement-copy > p:last-child { font-size: 8px; }
+  .announcement-link { min-height: 32px; grid-column: 1 / -1; justify-self: start; padding: 6px 10px; font-size: 8px; }
   .compact-heading { margin-bottom: 11px; }
   .section-heading h1 { font-size: 23px; }
   .eyebrow { font-size: 8px; }
@@ -329,6 +348,7 @@ svg { width: 1em; height: 1em; display: block; }
   .lecture-row { min-height: 59px; grid-template-columns: 34px minmax(0,1fr) auto; gap: 8px; padding: 8px 9px; }
   .lecture-number { width: 30px; height: 30px; font-size: 9px; }
   .lecture-details strong { font-size: 10px; }
+  .lecture-new-badge { padding: 2px 6px; font-size: 7px; }
   .empty-panel { min-height: 152px; padding: 20px 14px; }
   .schedule-view-section { margin-top: 19px; }
   .schedule-view-heading h2 { font-size: 16px; }
