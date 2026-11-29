@@ -56,6 +56,14 @@ window.G1HubData = {
               type: "PDF",
               url: "files/Medical-Surgical-Nursing/Medical-Surgical-Practical-Lecture-1-Hospital-Orientation.pdf",
               downloadName: "Medical-Surgical-Practical-Lecture-1-Hospital-Orientation.pdf"
+            },
+            {
+              number: 2,
+              title: "المحاضرة الثانية - The Nursing Process",
+              type: "PDF",
+              isNew: true,
+              url: "files/Medical-Surgical-Nursing/Medical-Surgical-Practical-Lecture-2-The-Nursing-Process.pdf",
+              downloadName: "Medical-Surgical-Practical-Lecture-2-The-Nursing-Process.pdf"
             }
           ]
         },
