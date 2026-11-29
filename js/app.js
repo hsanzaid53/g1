@@ -188,9 +188,18 @@
       number.textContent = String(lecture.number || index + 1).padStart(2, "0");
       const details = document.createElement("span");
       details.className = "lecture-details";
+      const titleLine = document.createElement("span");
+      titleLine.className = "lecture-title-line";
       const title = document.createElement("strong");
       title.textContent = lecture.title;
-      details.append(title);
+      titleLine.append(title);
+      if (lecture.isNew) {
+        const badge = document.createElement("span");
+        badge.className = "lecture-new-badge";
+        badge.textContent = "جديد";
+        titleLine.append(badge);
+      }
+      details.append(titleLine);
       if (lecture.type) {
         const type = document.createElement("small");
         type.textContent = lecture.type;
