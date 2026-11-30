@@ -61,7 +61,6 @@ window.G1HubData = {
               number: 2,
               title: "المحاضرة الثانية - The Nursing Process",
               type: "PDF",
-              isNew: true,
               url: "files/Medical-Surgical-Nursing/Medical-Surgical-Practical-Lecture-2-The-Nursing-Process.pdf",
               downloadName: "Medical-Surgical-Practical-Lecture-2-The-Nursing-Process.pdf"
             }
@@ -151,7 +150,6 @@ window.G1HubData = {
           number: 1,
           title: "المحاضرة الأولى - Carbohydrates",
           type: "PDF",
-          isNew: true,
           url: "files/Biochemistry/Biochemistry-Lecture-1-Carbohydrates.pdf",
           downloadName: "Biochemistry-Lecture-1-Carbohydrates.pdf"
         }
@@ -170,6 +168,14 @@ window.G1HubData = {
           type: "PDF",
           url: "files/Fundamentals-of-Nursing/Fundamentals-of-Nursing-Lecture-1.pdf",
           downloadName: "Fundamentals-of-Nursing-Lecture-1.pdf"
+        },
+        {
+          number: 2,
+          title: "المحاضرة الثانية - Nursing Process",
+          type: "PDF",
+          isNew: true,
+          url: "files/Fundamentals-of-Nursing/Fundamentals-of-Nursing-Lecture-2-Nursing-Process.pdf",
+          downloadName: "Fundamentals-of-Nursing-Lecture-2-Nursing-Process.pdf"
         }
       ]
     },
