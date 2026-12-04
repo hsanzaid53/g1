@@ -171,41 +171,46 @@ window.G1HubData = {
               number: 3,
               title: "المحاضرة الثالثة - Introduction to Bacteriology",
               type: "PDF",
-              translationUnavailable: true,
               url: "files/Microbiology/Microbiology-Theory-Lecture-3-Introduction-to-Bacteriology-and-Structure-of-Bacteria.pdf",
-              downloadName: "Microbiology-Theory-Lecture-3-Introduction-to-Bacteriology-and-Structure-of-Bacteria.pdf"
+              downloadName: "Microbiology-Theory-Lecture-3-Introduction-to-Bacteriology-and-Structure-of-Bacteria.pdf",
+              translatedUrl: "files-translated/Microbiology/Microbiology-Theory-Lecture-3-Introduction-to-Bacteriology-and-Structure-of-Bacteria.pdf",
+              translatedDownloadName: "Microbiology-Theory-Lecture-3-Introduction-to-Bacteriology-and-Structure-of-Bacteria-Arabic.pdf"
             },
             {
               number: 4,
               title: "المحاضرة الرابعة - Bacterial Growth",
               type: "PDF",
-              translationUnavailable: true,
               url: "files/Microbiology/Microbiology-Theory-Lecture-4-Bacterial-Growth.pdf",
-              downloadName: "Microbiology-Theory-Lecture-4-Bacterial-Growth.pdf"
+              downloadName: "Microbiology-Theory-Lecture-4-Bacterial-Growth.pdf",
+              translatedUrl: "files-translated/Microbiology/Microbiology-Theory-Lecture-4-Bacterial-Growth.pdf",
+              translatedDownloadName: "Microbiology-Theory-Lecture-4-Bacterial-Growth-Arabic.pdf"
             },
             {
               number: 5,
               title: "المحاضرة الخامسة - Staphylococci & Streptococci",
               type: "PDF",
-              translationUnavailable: true,
               url: "files/Microbiology/Microbiology-Theory-Lecture-5-Staphylococci-and-Streptococci.pdf",
-              downloadName: "Microbiology-Theory-Lecture-5-Staphylococci-and-Streptococci.pdf"
+              downloadName: "Microbiology-Theory-Lecture-5-Staphylococci-and-Streptococci.pdf",
+              translatedUrl: "files-translated/Microbiology/Microbiology-Theory-Lecture-5-Staphylococci-and-Streptococci.pdf",
+              translatedDownloadName: "Microbiology-Theory-Lecture-5-Staphylococci-and-Streptococci-Arabic.pdf"
             },
             {
               number: 6,
               title: "المحاضرة السادسة - Neisseria & Mycobacterium",
               type: "PDF",
-              translationUnavailable: true,
               url: "files/Microbiology/Microbiology-Theory-Lecture-6-Neisseria-and-Mycobacterium.pdf",
-              downloadName: "Microbiology-Theory-Lecture-6-Neisseria-and-Mycobacterium.pdf"
+              downloadName: "Microbiology-Theory-Lecture-6-Neisseria-and-Mycobacterium.pdf",
+              translatedUrl: "files-translated/Microbiology/Microbiology-Theory-Lecture-6-Neisseria-and-Mycobacterium.pdf",
+              translatedDownloadName: "Microbiology-Theory-Lecture-6-Neisseria-and-Mycobacterium-Arabic.pdf"
             },
             {
               number: 7,
               title: "المحاضرة السابعة - Clostridia, Gas Gangrene & Anthrax",
               type: "PDF",
-              translationUnavailable: true,
               url: "files/Microbiology/Microbiology-Theory-Lecture-7-Clostridia-Gas-Gangrene-and-Anthrax.pdf",
-              downloadName: "Microbiology-Theory-Lecture-7-Clostridia-Gas-Gangrene-and-Anthrax.pdf"
+              downloadName: "Microbiology-Theory-Lecture-7-Clostridia-Gas-Gangrene-and-Anthrax.pdf",
+              translatedUrl: "files-translated/Microbiology/Microbiology-Theory-Lecture-7-Clostridia-Gas-Gangrene-and-Anthrax.pdf",
+              translatedDownloadName: "Microbiology-Theory-Lecture-7-Clostridia-Gas-Gangrene-and-Anthrax-Arabic.pdf"
             }
           ]
         }
