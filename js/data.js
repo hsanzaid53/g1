@@ -153,17 +153,19 @@ window.G1HubData = {
               number: 1,
               title: "المحاضرة الأولى - Biosafety, Microbiology & Molecular Biology",
               type: "PDF",
-              translationUnavailable: true,
               url: "files/Microbiology/Microbiology-Theory-Lecture-1.pdf",
-              downloadName: "Microbiology-Theory-Lecture-1.pdf"
+              downloadName: "Microbiology-Theory-Lecture-1.pdf",
+              translatedUrl: "files-translated/Microbiology/Microbiology-Theory-Lecture-1.pdf",
+              translatedDownloadName: "Microbiology-Theory-Lecture-1-Arabic.pdf"
             },
             {
               number: 2,
               title: "المحاضرة الثانية - Classification of Microorganisms & Viral Diseases",
               type: "PDF",
-              translationUnavailable: true,
               url: "files/Microbiology/Microbiology-Theory-Lecture-2-Classification-of-Microorganisms-and-Viral-Diseases.pdf",
-              downloadName: "Microbiology-Theory-Lecture-2-Classification-of-Microorganisms-and-Viral-Diseases.pdf"
+              downloadName: "Microbiology-Theory-Lecture-2-Classification-of-Microorganisms-and-Viral-Diseases.pdf",
+              translatedUrl: "files-translated/Microbiology/Microbiology-Theory-Lecture-2-Classification-of-Microorganisms-and-Viral-Diseases.pdf",
+              translatedDownloadName: "Microbiology-Theory-Lecture-2-Classification-of-Microorganisms-and-Viral-Diseases-Arabic.pdf"
             },
             {
               number: 3,
