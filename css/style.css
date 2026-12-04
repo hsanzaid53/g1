@@ -494,8 +494,8 @@ body::before {
   z-index: -2;
   inset: -22px;
   pointer-events: none;
-  background: url("../assets/images/medical-study-background.jpg") center 48% / cover no-repeat;
-  filter: blur(13px) saturate(.62) brightness(1.08);
+  background: url("../assets/images/medical-study-background-soft.jpg") center 48% / cover no-repeat;
+  filter: none;
   opacity: .72;
   transform: scale(1.035);
 }
@@ -875,8 +875,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .course-card { min-height: 132px; padding: 20px 14px 15px; }
 }
 @media (max-width: 650px) {
-  body::before { background-position: 54% center; filter: blur(16px) saturate(.6) brightness(1.1); opacity: .47; }
-  body::after { background: rgba(246, 249, 247, .78); }
+  body::before { background-image: url("../assets/images/medical-study-background-soft.jpg"); background-position: 54% center; filter: none; opacity: .72; }
+  body::after { background: rgba(246, 249, 247, .60); }
   .site-header, .header-inner { min-height: 66px; }
   .header-inner, .home-main, .footer-inner, .inner-main { width: calc(100% - 32px); }
   .brand-mark { width: 40px; height: 40px; flex-basis: 40px; }
@@ -995,4 +995,24 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   body::before { transform: none; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+/* Reduce scroll-time compositing on phones; the mobile backdrop image is blurred in the asset. */
+@media (max-width: 650px) {
+  .site-header,
+  .course-card,
+  .group-tools-section,
+  .site-footer,
+  .subject-banner-symbol,
+  .lecture-row,
+  .notice-card,
+  .student-row,
+  .subject-option-card,
+  .single-resource-card,
+  .rights-book-card,
+  .rights-toc-panel,
+  .schedule-image-card,
+  .inner-footer {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
