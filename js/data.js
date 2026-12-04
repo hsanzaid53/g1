@@ -75,7 +75,7 @@ window.G1HubData = {
         {
           id: "medical-surgical-theory",
           name: "التمريض الباطني الجراحي نظري",
-          description: "المحاضرة النظرية الأولى",
+          description: "المحاضرات النظرية للمادة",
           icon: "care",
           color: "#397e84",
           lectures: [
@@ -87,6 +87,15 @@ window.G1HubData = {
               downloadName: "Medical-Surgical-Theory-Lecture-1-Concept-of-Health.pdf",
               translatedUrl: "files-translated/Medical-Surgical-Nursing/Medical-Surgical-Theory-Lecture-1-Concept-of-Health.pdf",
               translatedDownloadName: "Medical-Surgical-Theory-Lecture-1-Concept-of-Health-Arabic.pdf"
+            },
+            {
+              number: 2,
+              title: "المحاضرة الثانية - Arteriosclerosis and Atherosclerosis",
+              type: "PDF",
+              url: "files/Medical-Surgical-Nursing/Medical-Surgical-Theory-Lecture-2-Arteriosclerosis-and-Atherosclerosis.pdf",
+              downloadName: "Medical-Surgical-Theory-Lecture-2-Arteriosclerosis-and-Atherosclerosis.pdf",
+              translatedUrl: "files-translated/Medical-Surgical-Nursing/Medical-Surgical-Theory-Lecture-2-Arteriosclerosis-and-Atherosclerosis.pdf",
+              translatedDownloadName: "Medical-Surgical-Theory-Lecture-2-Arteriosclerosis-and-Atherosclerosis-Arabic.pdf"
             }
           ]
         }
