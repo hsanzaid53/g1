@@ -411,6 +411,21 @@
           const translationPanel = createTranslationPanel();
           row.append(actions, translationPanel);
           bindTranslationFlow(translationStart, translationPanel, lecture);
+        } else if (lecture.translationUnavailable) {
+          const actions = document.createElement("span");
+          actions.className = "lecture-actions";
+          actions.append(open);
+          const unavailable = document.createElement("button");
+          unavailable.className = "translation-start-button lecture-translation-start-button";
+          unavailable.type = "button";
+          unavailable.disabled = true;
+          unavailable.setAttribute("aria-label", `الترجمة غير متوفرة حاليًا: ${lecture.title}`);
+          unavailable.append(makeIcon("file"));
+          const unavailableLabel = document.createElement("span");
+          unavailableLabel.textContent = "الترجمة غير متوفرة حالياً";
+          unavailable.append(unavailableLabel);
+          actions.append(unavailable);
+          row.append(actions);
         } else {
           row.append(open);
         }
