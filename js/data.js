@@ -3,7 +3,7 @@
 /* حدّث محتوى الموقع من هذا الملف فقط. لا تضع روابط غير منشورة. */
 window.G1HubData = {
   site: {
-    groupName: "G1 HUB",
+    groupName: "المجموعة الأولى",
     tagline: "منصة طلبة التمريض",
     ownerName: "حسن زيد حياوي",
     ownerRole: "مهندس برمجيات وطالب تمريض",
@@ -49,7 +49,7 @@ window.G1HubData = {
           id: "medical-surgical-practical",
           name: "التمريض الباطني الجراحي عملي",
           description: "المحاضرة العملية الأولى",
-          icon: "fundamentals",
+          icon: "nursingPractical",
           color: "#43856f",
           lectures: [
             {
@@ -131,7 +131,7 @@ window.G1HubData = {
           id: "microbiology-practical",
           name: "الأحياء المجهرية عملي",
           description: "الملف الكامل لمادة العملي",
-          icon: "fundamentals",
+          icon: "microbiologyPractical",
           color: "#638e67",
           resource: {
             title: "ملف الأحياء المجهرية العملي كامل",
@@ -246,7 +246,7 @@ window.G1HubData = {
           id: "biochemistry-practical",
           name: "الكيمياء الحياتية عملي",
           description: "المحاضرات العملية للمادة",
-          icon: "fundamentals",
+          icon: "biochemistryLab",
           color: "#43856f",
           lectures: [
             {
