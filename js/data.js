@@ -96,6 +96,15 @@ window.G1HubData = {
               downloadName: "Medical-Surgical-Theory-Lecture-2-Arteriosclerosis-and-Atherosclerosis.pdf",
               translatedUrl: "files-translated/Medical-Surgical-Nursing/Medical-Surgical-Theory-Lecture-2-Arteriosclerosis-and-Atherosclerosis.pdf",
               translatedDownloadName: "Medical-Surgical-Theory-Lecture-2-Arteriosclerosis-and-Atherosclerosis-Arabic.pdf"
+            },
+            {
+              number: 3,
+              title: "المحاضرة الثالثة - احتشاء عضلة القلب (Myocardial Infarction)",
+              type: "PDF",
+              url: "files/Medical-Surgical-Nursing/Medical-Surgical-Theory-Lecture-3-Myocardial-Infarction.pdf",
+              downloadName: "Medical-Surgical-Theory-Lecture-3-Myocardial-Infarction.pdf",
+              translatedUrl: "files-translated/Medical-Surgical-Nursing/Medical-Surgical-Theory-Lecture-3-Myocardial-Infarction.pdf",
+              translatedDownloadName: "Medical-Surgical-Theory-Lecture-3-Myocardial-Infarction-Arabic.pdf"
             }
           ]
         }
@@ -462,6 +471,14 @@ window.G1HubData = {
     "حسن زيد حياوي جعفر",
     "حسن ستار حافظ محمود",
     "حسن عقيل حسين مهدي"
+  ],
+  latestLectures: [
+    {
+      course: "التمريض الباطني الجراحي نظري",
+      lecture: "المحاضرة الثالثة",
+      title: "احتشاء عضلة القلب (Myocardial Infarction)",
+      href: "subject.html?id=medical-surgical-theory#lecture-3"
+    }
   ],
   notes: []
 };
