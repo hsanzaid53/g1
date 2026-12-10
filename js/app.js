@@ -89,6 +89,14 @@
     renderCards(courses, grid);
     renderCards(groupCards, document.querySelector("#group-tools-grid"));
 
+    const latestUpload = Array.isArray(data.latestLectures) ? data.latestLectures[0] : null;
+    const announcementSummary = document.querySelector("#home-announcement-summary");
+    const announcementLink = document.querySelector("#home-announcement");
+    if (announcementSummary && latestUpload) {
+      announcementSummary.textContent = `${latestUpload.course} · ${latestUpload.lecture}`;
+    }
+    if (announcementLink) announcementLink.hidden = !latestUpload;
+
     renderSocialLinks();
   };
 
@@ -292,6 +300,7 @@
     lectures.forEach((lecture, index) => {
       const row = document.createElement("article");
       row.className = "lecture-row";
+      row.id = `lecture-${lecture.number || index + 1}`;
       const number = document.createElement("span");
       number.className = "lecture-number";
       number.textContent = String(lecture.number || index + 1).padStart(2, "0");
@@ -435,6 +444,9 @@
       }
       list.append(row);
     });
+    if (window.location.hash) {
+      requestAnimationFrame(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: "center" }));
+    }
   };
 
   const renderSubjectOptions = (sections) => {
@@ -573,6 +585,39 @@
     });
   };
 
+  const renderLatestLectures = () => {
+    const list = document.querySelector("#upload-list");
+    if (!list) return;
+    const uploads = Array.isArray(data.latestLectures) ? data.latestLectures : [];
+    const empty = document.querySelector("#uploads-empty");
+    if (empty) empty.hidden = uploads.length > 0;
+
+    uploads.forEach((upload) => {
+      const card = document.createElement("a");
+      card.className = "notice-card upload-card notice-announcement";
+      card.href = upload.href;
+      card.setAttribute("aria-label", `افتح ${upload.lecture} من ${upload.course}`);
+
+      const meta = document.createElement("div");
+      meta.className = "notice-meta";
+      const category = document.createElement("span");
+      category.className = "notice-category";
+      category.textContent = "محاضرة مضافة";
+      meta.append(category);
+
+      const title = document.createElement("h3");
+      title.textContent = `${upload.course} · ${upload.lecture}`;
+      const description = document.createElement("p");
+      description.textContent = upload.title;
+      const action = document.createElement("span");
+      action.className = "upload-card-action";
+      action.textContent = "فتح صفحة المادة";
+      action.append(makeIcon("arrow"));
+      card.append(meta, title, description, action);
+      list.append(card);
+    });
+  };
+
   const renderStudents = () => {
     const list = document.querySelector("#student-list");
     if (!list) return;
@@ -633,6 +678,7 @@
   if (page === "home") renderHome();
   if (page === "subject") renderSubject();
   if (page === "notes") renderNotes();
+  if (page === "updates") renderLatestLectures();
   if (page === "schedule") renderSchedule();
   if (page === "students") renderStudents();
 })();
