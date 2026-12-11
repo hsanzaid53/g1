@@ -1,0 +1,5 @@
+interface:
+  display_name: "شرح محاضرات التمريض"
+  short_description: "شرح تفاعلي للمحاضرة فقرةً فقرةً"
+  brand_color: "#087C7C"
+  default_prompt: "Use $nursing-lecture-explainer to tutor me interactively through the attached nursing lecture, one paragraph at a time."
