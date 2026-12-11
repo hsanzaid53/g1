@@ -1,7 +1,8 @@
 "use strict";
 
 (() => {
-  const sourcePages = window.G1HubMicrobiologyPageText?.practical || [];
+  const practicalPageContent = window.G1HubLecturePageContent?.["files/Microbiology/Microbiology-Practical-Complete.pdf"];
+  const sourcePages = practicalPageContent?.source || window.G1HubMicrobiologyPageText?.practical || [];
   const visualPages = {
     12: "Blank spacer page between laboratory sections.",
     49: "Blank spacer page after the mycoses laboratory pages.",
@@ -10,7 +11,7 @@
   const pageLabel = (pages) => pages.length === 1 ? `ص ${pages[0]}` : `ص ${pages[0]}–${pages[pages.length - 1]}`;
   const unit = (pages, section, translation, summary, detail, note = "", referenceUrl = "") => {
     const original = pages.map((page) => sourcePages[page - 1] || visualPages[page] || "").filter(Boolean).join("\n\n");
-    const item = { page: pageLabel(pages), section, original: original || "رسم توضيحي في الملف.", translation, summary, detail };
+    const item = { page: pageLabel(pages), pageNumbers: pages.slice(), pageSource: "practical", section, original: original || "رسم توضيحي في الملف.", translation, summary, detail };
     if (note) item.note = note;
     if (referenceUrl) {
       item.referenceUrl = referenceUrl;
