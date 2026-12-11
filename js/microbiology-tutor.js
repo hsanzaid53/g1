@@ -16,7 +16,7 @@
   const pageLabel = (pages) => pages.length === 1 ? `\u0635 ${pages[0]}` : `\u0635 ${pages[0]}\u2013${pages[pages.length - 1]}`;
   const unit = (source, pages, section, translation, summary, detail, note = "", referenceUrl = "") => {
     const original = pages.map((page) => pageText[source]?.[page - 1] || visualPages[source]?.[page] || "").filter(Boolean).join("\n\n");
-    const item = { page: pageLabel(pages), section, original: original || "\u0631\u0633\u0645 \u062a\u0648\u0636\u064a\u062d\u064a \u0641\u064a \u0627\u0644\u0645\u0644\u0641.", translation, summary, detail };
+    const item = { page: pageLabel(pages), pageNumbers: pages.slice(), pageSource: source, section, original: original || "\u0631\u0633\u0645 \u062a\u0648\u0636\u064a\u062d\u064a \u0641\u064a \u0627\u0644\u0645\u0644\u0641.", translation, summary, detail };
     if (note) item.note = note;
     if (referenceUrl) { item.referenceUrl = referenceUrl; item.referenceLabel = "\u0645\u0631\u062c\u0639 \u0645\u0648\u062b\u0648\u0642"; }
     return item;
