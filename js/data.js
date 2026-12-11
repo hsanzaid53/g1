@@ -516,8 +516,16 @@ window.G1HubData = {
     {
       course: "المصطلحات الطبية",
       lecture: "المحاضرة الثالثة",
+      announcementLabel: "المصطلحات الطبية · الثالثة",
       title: "أجهزة الجسم (Organ Systems of the Body)",
       href: "subject.html?id=medical-terminology#lecture-3"
+    },
+    {
+      course: "التمريض الباطني الجراحي العملي",
+      lecture: "المحاضرة الثالثة",
+      announcementLabel: "الباطني العملي · الثالثة",
+      title: "مقياس غلاسكو للغيبوبة والعلاج بالأكسجين (Glasgow Coma Scale and Oxygen Therapy)",
+      href: "subject.html?id=medical-surgical-practical#lecture-3"
     }
   ],
   notes: []
