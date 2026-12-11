@@ -85,17 +85,18 @@
   const streamText = (node, text) => {
     const version = streamVersion;
     const characters = graphemes(text);
+    const chunkSize = characters.length > 700 ? 8 : characters.length > 160 ? 4 : 2;
+    const delay = characters.length > 700 ? 9 : characters.length > 160 ? 12 : 20;
     node.classList.add("tutor-streaming");
     node.textContent = "";
     return new Promise((resolve) => {
       let index = 0;
       const writeNext = () => {
         if (version !== streamVersion) { resolve(false); return; }
-        const chunkSize = 2;
         node.textContent += characters.slice(index, index + chunkSize).join("");
         index += chunkSize;
         if (index % 90 < chunkSize) scrollToLatest();
-        if (index < characters.length) window.setTimeout(writeNext, 20);
+        if (index < characters.length) window.setTimeout(writeNext, delay);
         else {
           node.classList.remove("tutor-streaming");
           resolve(true);
@@ -116,6 +117,48 @@
     return streamText(paragraph, text);
   };
 
+  const splitReadableText = (text, maximum = 520) => {
+    const paragraphs = String(text || "").split(/\r?\n+/).map((part) => part.trim()).filter(Boolean);
+    const chunks = [];
+    let current = "";
+    const flush = () => {
+      if (current) chunks.push(current);
+      current = "";
+    };
+
+    paragraphs.forEach((paragraph) => {
+      const words = paragraph.split(/\s+/);
+      let firstWord = true;
+      for (const word of words) {
+        if (word.length > maximum) {
+          flush();
+          for (let offset = 0; offset < word.length; offset += maximum) {
+            chunks.push(word.slice(offset, offset + maximum));
+          }
+          firstWord = false;
+          continue;
+        }
+        const separator = current ? (firstWord ? "\n" : " ") : "";
+        const next = `${current}${separator}${word}`;
+        if (next.length > maximum) flush();
+        current = current ? `${current}${separator}${word}` : word;
+        firstWord = false;
+      }
+    });
+    flush();
+    return chunks.length ? chunks : [""];
+  };
+
+  const addChunkedSections = async (body, title, text, className, direction) => {
+    const chunks = splitReadableText(text);
+    for (let index = 0; index < chunks.length; index += 1) {
+      const chunkTitle = chunks.length > 1 ? `${title} · ${index + 1}/${chunks.length}` : title;
+      const complete = await addStreamSection(body, chunkTitle, chunks[index], className, direction);
+      if (!complete) return false;
+    }
+    return true;
+  };
+
   const updateProgress = (index) => {
     const unit = lesson.units[index];
     const percent = Math.round(((index + 1) / lesson.units.length) * 100);
@@ -125,9 +168,55 @@
     progressTrack.setAttribute("aria-valuenow", String(percent));
   };
 
+  const normalizePageDigits = (value) => String(value || "")
+    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
+    .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)));
+
+  const getUnitPages = (unit) => {
+    if (Array.isArray(unit.pageNumbers) && unit.pageNumbers.length) return unit.pageNumbers;
+    const label = normalizePageDigits(unit.page);
+    const range = label.match(/(\d+)\s*[-\u2013\u2014]\s*(\d+)/);
+    if (range) {
+      const start = Number(range[1]);
+      const end = Number(range[2]);
+      if (end >= start && end - start < 20) {
+        return Array.from({ length: end - start + 1 }, (_, index) => start + index);
+      }
+    }
+    return [...new Set(Array.from(label.matchAll(/\d+/g), (match) => Number(match[0])))].filter((page) => page > 0);
+  };
+
+  const getPageSegments = (unit) => {
+    const pages = getUnitPages(unit);
+    const pageContent = window.G1HubLecturePageContent?.[lesson?.sourceUrl];
+    if (!pageContent || !pages.length) return null;
+
+    const segments = pages.map((page) => {
+      const microPage = unit.pageSource && window.G1HubMicrobiologyPageText?.[unit.pageSource]?.[page - 1];
+      return {
+        page,
+        original: microPage || pageContent.source?.[page - 1] || "",
+        translation: pageContent.translation?.[page - 1] || ""
+      };
+    });
+    if (segments.some((segment) => segment.translation.trim().length < 60)) return null;
+
+    const sourceLength = segments.reduce((total, segment) => total + segment.original.length, 0);
+    const translationLength = segments.reduce((total, segment) => total + segment.translation.length, 0);
+    const originalLength = (unit.original || "").length;
+    const currentTranslationLength = (unit.translation || "").length;
+    const translationIsFuller = translationLength > currentTranslationLength + 80
+      && translationLength > currentTranslationLength * 1.12;
+    const sourceMatchesThisUnit = unit.pageSource || !originalLength || !sourceLength
+      || (sourceLength >= originalLength * 0.35 && sourceLength <= originalLength * 2.4);
+
+    if (!translationIsFuller || !sourceMatchesThisUnit) return null;
+    return segments;
+  };
+
   const showControls = (detailed = false) => {
     const { body } = addMessage("assistant");
-    body.append(make("p", "tutor-question", detailed ? "هسه وضحت الفكرة؟" : "وصلت الفكرة؟ شنو تحب نسوي؟"));
+    body.append(make("p", "tutor-question", detailed ? "هسه صارت أوضح؟" : "تحب نكمل للفقرة الجاية، لو أشرحها لك من البداية؟"));
     const replies = make("div", "tutor-quick-replies");
     replies.setAttribute("role", "group");
     replies.setAttribute("aria-label", "اختَر ردك");
@@ -143,8 +232,8 @@
       });
       replies.append(reply);
     };
-    addReply(detailed ? "إي، كمل" : "إي فهمت، كمل", () => advance("إي فهمت، نكمل للفقرة التالية."));
-    if (!detailed) addReply("مو واضح، اشرح أكثر", revealDetail);
+    addReply(detailed ? "إي، وضحت. نكمل" : "فهمت، انتقل للفقرة التالية", () => advance("تمام، فهمت الفكرة. ننتقل للفقرة التالية."));
+    if (!detailed) addReply("بعدني مبتدئ، اشرحها من الصفر", revealDetail);
     body.append(replies);
     restartButton.disabled = false;
     scrollToLatest();
@@ -163,11 +252,28 @@
     const { body } = addMessage("assistant", `الفقرة ${index + 1} من ${lesson.units.length}`);
     scrollToLatest();
 
-    const originalComplete = await addStreamSection(body, "النص الأصلي", unit.original, "tutor-answer-original", "auto");
-    if (!originalComplete) return;
-    const translationComplete = await addStreamSection(body, "الترجمة", unit.translation, "tutor-answer-translation", "rtl");
-    if (!translationComplete) return;
-    const summaryComplete = await addStreamSection(body, "الشرح المختصر", unit.summary, "tutor-answer-summary", "rtl");
+    const pageSegments = getPageSegments(unit);
+    if (pageSegments) {
+      const sourceIsSplitByPage = pageSegments.every((segment) => segment.original.trim());
+      if (!sourceIsSplitByPage) {
+        const originalComplete = await addChunkedSections(body, "النص الأصلي", unit.original, "tutor-answer-original", "auto");
+        if (!originalComplete) return;
+      }
+      for (const segment of pageSegments) {
+        if (sourceIsSplitByPage) {
+          const originalComplete = await addChunkedSections(body, `النص الأصلي · صفحة ${segment.page}`, segment.original, "tutor-answer-original", "auto");
+          if (!originalComplete) return;
+        }
+        const translationComplete = await addChunkedSections(body, `الترجمة · صفحة ${segment.page}`, segment.translation, "tutor-answer-translation", "rtl");
+        if (!translationComplete) return;
+      }
+    } else {
+      const originalComplete = await addChunkedSections(body, "النص الأصلي", unit.original, "tutor-answer-original", "auto");
+      if (!originalComplete) return;
+      const translationComplete = await addChunkedSections(body, "الترجمة", unit.translation, "tutor-answer-translation", "rtl");
+      if (!translationComplete) return;
+    }
+    const summaryComplete = await addChunkedSections(body, "الفكرة المختصرة بكلام بسيط", unit.summary, "tutor-answer-summary", "rtl");
     if (!summaryComplete) return;
 
     typing.hidden = true;
@@ -191,14 +297,18 @@
 
     const unit = lesson.units[currentIndex];
     const { body } = addMessage("assistant", "شرح بالتفصيل");
-    const detailComplete = await addStreamSection(body, "خلّينا نفهمها خطوة خطوة", unit.detail, "tutor-answer-detail", "rtl");
+    const detailText = [
+      unit.summary ? `نبدأ بالفكرة الأساسية: ${unit.summary}` : "",
+      unit.detail ? `والآن نفككها خطوة خطوة: ${unit.detail}` : ""
+    ].filter(Boolean).join("\n\n");
+    const detailComplete = await addChunkedSections(body, "شرح مفصل من الصفر، خطوة خطوة", detailText, "tutor-answer-detail", "rtl");
     if (!detailComplete) return;
     if (unit.example) {
-      const exampleComplete = await addStreamSection(body, "مثال يوضّح الفكرة", unit.example, "tutor-answer-example", "rtl");
+      const exampleComplete = await addChunkedSections(body, "مثال يوضّح الفكرة", unit.example, "tutor-answer-example", "rtl");
       if (!exampleComplete) return;
     }
     if (unit.note) {
-      const noteComplete = await addStreamSection(body, unit.noteLabel || "تنبيه سريري مهم", unit.note, "tutor-answer-note", "rtl");
+      const noteComplete = await addChunkedSections(body, unit.noteLabel || "تنبيه سريري مهم", unit.note, "tutor-answer-note", "rtl");
       if (!noteComplete) return;
       if (unit.referenceUrl) {
         const reference = make("a", "tutor-reference-link", unit.referenceLabel || "المرجع الإرشادي");
