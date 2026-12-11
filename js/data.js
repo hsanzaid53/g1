@@ -49,7 +49,7 @@ window.G1HubData = {
         {
           id: "medical-surgical-practical",
           name: "التمريض الباطني الجراحي عملي",
-          description: "المحاضرة العملية الأولى",
+          description: "المحاضرات العملية للمادة",
           icon: "nursingPractical",
           color: "#43856f",
           lectures: [
@@ -72,6 +72,16 @@ window.G1HubData = {
               translatedUrl: "files-translated/Medical-Surgical-Nursing/Medical-Surgical-Practical-Lecture-2-The-Nursing-Process.pdf",
               translatedDownloadName: "Medical-Surgical-Practical-Lecture-2-The-Nursing-Process-Arabic.pdf",
               tutorId: "medical-surgical-practical-2"
+            },
+            {
+              number: 3,
+              title: "المحاضرة الثالثة - Glasgow Coma Scale and Oxygen Therapy",
+              type: "PDF",
+              url: "files/Medical-Surgical-Nursing/Medical-Surgical-Practical-Lecture-3-Glasgow-Coma-Scale-and-Oxygen-Therapy.pdf",
+              downloadName: "Medical-Surgical-Practical-Lecture-3-Glasgow-Coma-Scale-and-Oxygen-Therapy.pdf",
+              translatedUrl: "files-translated/Medical-Surgical-Nursing/Medical-Surgical-Practical-Lecture-3-Glasgow-Coma-Scale-and-Oxygen-Therapy.pdf",
+              translatedDownloadName: "Medical-Surgical-Practical-Lecture-3-Glasgow-Coma-Scale-and-Oxygen-Therapy-Arabic.pdf",
+              tutorId: "medical-surgical-practical-3"
             }
           ]
         },
