@@ -580,3 +580,16 @@ body {
   .home-announcement-action { grid-column: auto; min-height: 31px; gap: 5px; padding: 5px 8px; font-size: .65rem; }
   .home-announcement-action svg { width: 13px; height: 13px; }
 }
+
+/* Give the translation progress area the full lecture row width. */
+.lecture-translation-panel { grid-column: 1 / -1; width: 100%; min-width: 0; }
+.lecture-file-option { flex-wrap: wrap; }
+.lecture-file-translation-panel { flex: 0 1 100%; width: 100%; }
+
+/* Keep the tutor canvas and iPad safe areas on one dark surface. */
+.tutor-page { min-height: 100svh; background: #11191b; background-image: none; }
+html:has(body.tutor-page) { background: #11191b; }
+.tutor-main, .tutor-workspace { min-height: calc(100svh - 67px); }
+@media (max-width: 720px) {
+  .tutor-main, .tutor-workspace { min-height: calc(100svh - 60px); }
+}
