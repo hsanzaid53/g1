@@ -556,7 +556,15 @@ body {
 }
 .home-announcement-icon { width: 42px; height: 42px; border-radius: 13px; }
 .home-announcement-copy strong { font-size: .9rem; }
-.home-announcement-copy small { font-size: .73rem; }
+.home-announcement-copy small {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: .73rem;
+  line-height: 1.4;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
 .home-announcement-action { min-height: 35px; padding: 6px 11px; font-size: .74rem; }
 @media (max-width: 720px) {
   .home-announcement {
