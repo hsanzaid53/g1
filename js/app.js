@@ -91,13 +91,21 @@
     renderCards(courses, grid);
     renderCards(groupCards, document.querySelector("#group-tools-grid"));
 
-    const latestUpload = Array.isArray(data.latestLectures) ? data.latestLectures[0] : null;
+    const latestUploads = Array.isArray(data.latestLectures) ? data.latestLectures : [];
+    const announcementTitle = document.querySelector("#home-announcement-title");
     const announcementSummary = document.querySelector("#home-announcement-summary");
     const announcementLink = document.querySelector("#home-announcement");
-    if (announcementSummary && latestUpload) {
-      announcementSummary.textContent = `${latestUpload.course} · ${latestUpload.lecture}`;
+    if (announcementSummary && latestUploads.length) {
+      announcementSummary.textContent = latestUploads
+        .map((upload) => upload.announcementLabel || `${upload.course} · ${upload.lecture}`)
+        .join(" | ");
     }
-    if (announcementLink) announcementLink.hidden = !latestUpload;
+    if (announcementTitle && latestUploads.length) {
+      announcementTitle.textContent = latestUploads.length === 1
+        ? "تم رفع محاضرة جديدة"
+        : latestUploads.length === 2 ? "تم رفع محاضرتين جديدتين" : "تم رفع محاضرات جديدة";
+    }
+    if (announcementLink) announcementLink.hidden = latestUploads.length === 0;
 
     renderSocialLinks();
   };
