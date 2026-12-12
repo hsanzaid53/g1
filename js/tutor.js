@@ -667,6 +667,7 @@
   if (assistantMode) {
     startAssistantFlow();
   } else if (sectionPickerMode) {
+    document.body.classList.add("tutor-section-picker-page");
     const pageTitle = rootLesson.pickerTitle || "اختيار قسم من التشريح";
     document.title = `${pageTitle} — مِداد`;
     document.getElementById("tutor-page-title").textContent = pageTitle;
