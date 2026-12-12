@@ -2,5 +2,5 @@
 
 // Paste the deployed Apps Script Web App URL here.
 window.G1SheetsConfig = {
-  webAppUrl: "https://script.google.com/macros/s/AKfycbwtcdy4BSJe_66tZn4Ydujbz82GNarbp1j6fsDRF4xCq7zXLeoRkM8vZerxotP0KNkr/exec"
+  webAppUrl: "https://script.google.com/macros/s/AKfycbweBAvt06peDIB1Bh1S9V9EjQZImU_CqQaBf6o7jXrArwi_xFzfAuS6Ts6RB7O5cj2UtQ/exec"
 };
