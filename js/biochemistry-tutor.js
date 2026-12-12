@@ -12,7 +12,7 @@
   };
 
   const practical = (file) => `files/Biochemistry/Practical/${file}`;
-  const theorySource = "files/Biochemistry/Biochemistry-Lecture-1-Carbohydrates.pdf";
+  const theorySource = "files/Biochemistry/Biochemistry-Introduction-Carbohydrates.pdf";
   const whoPhlebotomy = "https://www.who.int/publications/i/9789241599221";
   const whoBiosafety = "https://www.who.int/publications-detail-redirect/9789240011311";
   const bdTubeGuide = "https://www.bd.com/content/dam/bd-assets/na/integrated-diagnostic-solutions/documents/in-service-material/3711-WW-0924-SM-Fill-Line-ch.pdf";
@@ -73,7 +73,7 @@
     },
 
     "biochemistry-theory-lecture-1": {
-      title: "الكيمياء الحياتية النظري — المحاضرة الأولى",
+      title: "الكيمياء الحياتية النظري — مقدمة الكربوهيدرات",
       subtitle: "Carbohydrates",
       scope: "شرح محاضرة الكربوهيدرات كاملة: التصنيف، السكريات الأحادية والحلقات والستيريوكيمياء، السكريات الثنائية والمتعددة، والغليكوسيدات.",
       sourceUrl: theorySource,

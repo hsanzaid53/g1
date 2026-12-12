@@ -315,10 +315,11 @@
     lectures.forEach((lecture, index) => {
       const row = document.createElement("article");
       row.className = "lecture-row";
-      row.id = `lecture-${lecture.number || index + 1}`;
+      row.id = lecture.anchorId || `lecture-${lecture.number || index + 1}`;
       const number = document.createElement("span");
       number.className = "lecture-number";
-      number.textContent = String(lecture.number || index + 1).padStart(2, "0");
+      if (lecture.numberLabel) number.classList.add("lecture-number--label");
+      number.textContent = lecture.numberLabel || String(lecture.number || index + 1).padStart(2, "0");
       const details = document.createElement("span");
       details.className = "lecture-details";
       const lectureFiles = Array.isArray(lecture.files) ? lecture.files.filter((file) => file && file.url) : [];

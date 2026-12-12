@@ -277,22 +277,24 @@ window.G1HubData = {
           lectures: [
             {
               number: 1,
-              title: "المحاضرة الأولى - Carbohydrates",
+              numberLabel: "مقدمة",
+              anchorId: "lecture-introduction",
+              title: "مقدمة في الكربوهيدرات",
               type: "PDF",
-              url: "files/Biochemistry/Biochemistry-Lecture-1-Carbohydrates.pdf",
-              downloadName: "Biochemistry-Lecture-1-Carbohydrates.pdf",
-              translatedUrl: "files-translated/Biochemistry/Biochemistry-Lecture-1-Carbohydrates.pdf",
-              translatedDownloadName: "Biochemistry-Lecture-1-Carbohydrates-Arabic.pdf",
+              url: "files/Biochemistry/Biochemistry-Introduction-Carbohydrates.pdf",
+              downloadName: "Biochemistry-Introduction-Carbohydrates.pdf",
+              translatedUrl: "files-translated/Biochemistry/Biochemistry-Introduction-Carbohydrates-Arabic.pdf",
+              translatedDownloadName: "Biochemistry-Introduction-Carbohydrates-Arabic.pdf",
               tutorId: "biochemistry-theory-lecture-1"
             },
             {
-              number: 2,
-              title: "المحاضرة الثانية - Enzymes",
+              number: 1,
+              title: "المحاضرة الأولى - Enzymes",
               type: "PDF",
-              url: "files/Biochemistry/Biochemistry-Lecture-2-Enzymes.pdf",
-              downloadName: "Biochemistry-Lecture-2-Enzymes.pdf",
-              translatedUrl: "files-translated/Biochemistry/Biochemistry-Lecture-2-Enzymes-Arabic.pdf",
-              translatedDownloadName: "Biochemistry-Lecture-2-Enzymes-Arabic.pdf",
+              url: "files/Biochemistry/Biochemistry-Lecture-1-Enzymes.pdf",
+              downloadName: "Biochemistry-Lecture-1-Enzymes.pdf",
+              translatedUrl: "files-translated/Biochemistry/Biochemistry-Lecture-1-Enzymes-Arabic.pdf",
+              translatedDownloadName: "Biochemistry-Lecture-1-Enzymes-Arabic.pdf",
               tutorId: "biochemistry-theory-lecture-2",
               isNew: true
             }
@@ -526,10 +528,10 @@ window.G1HubData = {
   latestLectures: [
     {
       course: "الكيمياء الحياتية النظري",
-      lecture: "المحاضرة الثانية",
-      announcementLabel: "الكيمياء الحياتية النظري · الثانية",
+      lecture: "المحاضرة الأولى",
+      announcementLabel: "الكيمياء الحياتية النظري · الأولى",
       title: "الإنزيمات (Enzymes)",
-      href: "subject.html?id=biochemistry-theory#lecture-2"
+      href: "subject.html?id=biochemistry-theory#lecture-1"
     }
   ],
   notes: []

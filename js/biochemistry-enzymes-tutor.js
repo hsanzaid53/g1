@@ -9,10 +9,10 @@
   };
 
   const lesson = {
-    title: "الكيمياء الحياتية النظري — المحاضرة الثانية",
+    title: "الكيمياء الحياتية النظري — المحاضرة الأولى",
     subtitle: "Enzymes",
     scope: "شرح محاضرة الإنزيمات كاملة: خصائصها وتسميتها وتصنيفها، الموقع الفعال، العوامل المساعدة، العوامل المؤثرة في النشاط، وتثبيط الإنزيمات.",
-    sourceUrl: "files/Biochemistry/Biochemistry-Lecture-2-Enzymes.pdf",
+    sourceUrl: "files/Biochemistry/Biochemistry-Lecture-1-Enzymes.pdf",
     returnHref: "subject.html?id=biochemistry-theory",
     returnLabel: "العودة إلى الكيمياء الحياتية النظري",
     units: [
