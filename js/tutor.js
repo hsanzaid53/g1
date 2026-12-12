@@ -29,6 +29,8 @@
   let detailShown = false;
   let pendingAction = false;
   let streamVersion = 0;
+  let activeParts = [];
+  let activePartIndex = 0;
 
   const make = (tag, className, text) => {
     const node = document.createElement(tag);
@@ -117,7 +119,7 @@
     return streamText(paragraph, text);
   };
 
-  const splitReadableText = (text, maximum = 240) => {
+  const splitReadableText = (text, maximum = 200) => {
     const normalized = String(text || "").replace(/\s+/g, " ").trim();
     if (!normalized) return [""];
 
@@ -279,9 +281,97 @@
     return added ? `${summary} ${added}` : summary;
   };
 
+  const splitBalancedText = (text, count) => {
+    const normalized = String(text || "").replace(/\s+/g, " ").trim();
+    if (!normalized) return [];
+    if (count <= 1) return [normalized];
+
+    const words = normalized.split(/\s+/);
+    count = Math.min(count, words.length);
+    const chunks = [];
+    let cursor = 0;
+    for (let index = 0; index < count; index += 1) {
+      const partsLeft = count - index;
+      if (partsLeft === 1) {
+        chunks.push(words.slice(cursor).join(" "));
+        break;
+      }
+
+      const lastEnd = words.length - (partsLeft - 1);
+      const remainingLength = words.slice(cursor).join(" ").length;
+      const targetLength = remainingLength / partsLeft;
+      let bestEnd = cursor + 1;
+      let bestScore = Infinity;
+      let length = 0;
+      for (let end = cursor + 1; end <= lastEnd; end += 1) {
+        length += words[end - 1].length + (end > cursor + 1 ? 1 : 0);
+        let score = Math.abs(length - targetLength);
+        if (/[.!?؟;:]$/.test(words[end - 1])) score -= 14;
+        if (score < bestScore) {
+          bestScore = score;
+          bestEnd = end;
+        }
+        if (length > targetLength + 45) break;
+      }
+      chunks.push(words.slice(cursor, bestEnd).join(" "));
+      cursor = bestEnd;
+    }
+    return chunks.filter(Boolean);
+  };
+
+  const buildUnitParts = (unit, pageSegments) => {
+    let pairs = [];
+    if (pageSegments) {
+      const sourcePages = pageSegments.filter((segment) => !segment.supplemental);
+      const sourceIsSplitByPage = sourcePages.length > 0 && sourcePages.every((segment) => segment.original.trim());
+      if (sourceIsSplitByPage) {
+        pairs = sourcePages.map((segment) => ({
+          page: segment.page,
+          original: segment.original,
+          translation: segment.translation,
+          translationLabel: `الترجمة · صفحة ${segment.page}`
+        }));
+        pageSegments.filter((segment) => segment.supplemental).forEach((segment) => {
+          pairs.push({ original: "", translation: segment.translation, translationLabel: "ترجمة مكملة للمقطع" });
+        });
+      } else {
+        pairs = [{
+          original: unit.original || "",
+          translation: pageSegments.map((segment) => segment.translation).filter(Boolean).join("\n\n"),
+          translationLabel: "الترجمة"
+        }];
+      }
+    } else {
+      pairs = [{ original: unit.original || "", translation: unit.translation || "", translationLabel: "الترجمة" }];
+    }
+
+    const parts = [];
+    pairs.forEach((pair) => {
+      const original = String(pair.original || "").trim();
+      const translation = String(pair.translation || "").trim();
+      const longest = Math.max(original.length, translation.length);
+      if (!longest) return;
+      const count = Math.max(1, Math.ceil(longest / 300));
+      const originalParts = splitBalancedText(original, count);
+      const translationParts = splitBalancedText(translation, count);
+      for (let index = 0; index < count; index += 1) {
+        parts.push({
+          page: pair.page,
+          original: originalParts[index] || "",
+          translation: translationParts[index] || "",
+          translationLabel: pair.translationLabel || "الترجمة"
+        });
+      }
+    });
+    return parts.length ? parts : [{ original: unit.original || "", translation: unit.translation || "", translationLabel: "الترجمة" }];
+  };
+
   const showControls = (detailed = false) => {
     const { body } = addMessage("assistant");
-    body.append(make("p", "tutor-question", detailed ? "هسه صارت أوضح؟" : "تحب نكمل للفقرة الجاية، لو أشرحها لك من البداية؟"));
+    const hasMoreParts = activePartIndex + 1 < activeParts.length;
+    body.append(make("p", "tutor-question", hasMoreParts
+      ? (detailed ? "هسه صار أوضح؟ بعدنا عدنا مقطع من نفس الفقرة." : "قسمت الفقرة حتى تبقى القراءة أسهل. أكمل للمقطع التالي؟")
+      : (detailed ? "هسه صارت أوضح؟" : "تحب نكمل للفقرة الجاية، لو أشرحها لك من البداية؟")));
     const replies = make("div", "tutor-quick-replies");
     replies.setAttribute("role", "group");
     replies.setAttribute("aria-label", "اختَر ردك");
@@ -297,61 +387,68 @@
       });
       replies.append(reply);
     };
-    addReply(detailed ? "إي، وضحت. نكمل" : "فهمت، انتقل للفقرة التالية", () => advance("تمام، فهمت الفكرة. ننتقل للفقرة التالية."));
-    if (!detailed) addReply("بعدني مبتدئ، اشرحها من الصفر", revealDetail);
+    addReply(hasMoreParts ? "أكمل المقطع التالي" : (detailed ? "إي، وضحت. نكمل" : "فهمت، انتقل للفقرة التالية"), () => {
+      if (hasMoreParts) showUnitPart(currentIndex, activePartIndex + 1);
+      else advance("تمام، فهمت الفكرة. ننتقل للفقرة التالية.");
+    });
+    if (!detailed) addReply(hasMoreParts ? "أحتاج توضيح قبل أكمل" : "بعدني مبتدئ، اشرحها من الصفر", revealDetail);
     body.append(replies);
     restartButton.disabled = false;
     scrollToLatest();
   };
 
-  const showUnit = async (index) => {
+  const showUnitPart = async (index, partIndex) => {
     currentIndex = index;
+    activePartIndex = partIndex;
     detailShown = false;
     pendingAction = true;
     setComposerEnabled(false);
-    updateProgress(index);
     restartButton.hidden = false;
     restartButton.disabled = true;
     typing.hidden = false;
-    const unit = lesson.units[index];
-    const { body } = addMessage("assistant", `الفقرة ${index + 1} من ${lesson.units.length}`);
-    scrollToLatest();
 
-    const pageSegments = getPageSegments(unit);
-    if (pageSegments) {
-      const sourcePages = pageSegments.filter((segment) => !segment.supplemental);
-      const sourceIsSplitByPage = sourcePages.length > 0 && sourcePages.every((segment) => segment.original.trim());
-      if (!sourceIsSplitByPage) {
-        const originalComplete = await addChunkedSections(body, "النص الأصلي", unit.original, "tutor-answer-original", "auto");
-        if (!originalComplete) return;
-      }
-      for (const segment of pageSegments) {
-        if (!segment.translation.trim()) continue;
-        if (segment.supplemental) {
-          const supplementalComplete = await addChunkedSections(body, "ترجمة مكملة للمقطع", segment.translation, "tutor-answer-translation", "rtl");
-          if (!supplementalComplete) return;
-          continue;
-        }
-        if (sourceIsSplitByPage) {
-          const originalComplete = await addChunkedSections(body, `النص الأصلي · صفحة ${segment.page}`, segment.original, "tutor-answer-original", "auto");
-          if (!originalComplete) return;
-        }
-        const translationComplete = await addChunkedSections(body, `الترجمة · صفحة ${segment.page}`, segment.translation, "tutor-answer-translation", "rtl");
-        if (!translationComplete) return;
-      }
-    } else {
-      const originalComplete = await addChunkedSections(body, "النص الأصلي", unit.original, "tutor-answer-original", "auto");
+    const unit = lesson.units[index];
+    const part = activeParts[partIndex];
+    const partCount = activeParts.length;
+    const partContext = partCount > 1
+      ? `المقطع ${partIndex + 1} من ${partCount}${part.page ? ` · صفحة ${part.page}` : ""}`
+      : `الفقرة ${index + 1} من ${lesson.units.length}`;
+    unitLabel.textContent = `الفقرة ${index + 1} من ${lesson.units.length}${partCount > 1 ? ` · المقطع ${partIndex + 1} من ${partCount}` : ""}`;
+    pageLabel.textContent = part.page ? `صفحة ${part.page}` : `الصفحة ${unit.page}`;
+
+    const { body } = addMessage("assistant", partContext);
+    scrollToLatest();
+    if (part.original) {
+      const originalTitle = part.page ? `النص الأصلي · صفحة ${part.page}` : "النص الأصلي";
+      const originalComplete = await addStreamSection(body, originalTitle, part.original, "tutor-answer-original", "auto");
       if (!originalComplete) return;
-      const translationComplete = await addChunkedSections(body, "الترجمة", unit.translation, "tutor-answer-translation", "rtl");
+    }
+    if (part.translation) {
+      const translationComplete = await addStreamSection(body, part.translationLabel || "الترجمة", part.translation, "tutor-answer-translation", "rtl");
       if (!translationComplete) return;
     }
-    const summaryComplete = await addChunkedSections(body, "شرح مبسط من البداية", getBalancedSummary(unit), "tutor-answer-summary", "rtl");
-    if (!summaryComplete) return;
+
+    const isLastPart = partIndex + 1 >= partCount;
+    if (isLastPart) {
+      const { body: summaryBody } = addMessage("assistant", "الفكرة الأساسية");
+      const summaryComplete = await addStreamSection(summaryBody, "شرح مبسط من البداية", getBalancedSummary(unit), "tutor-answer-summary", "rtl");
+      if (!summaryComplete) return;
+    }
 
     typing.hidden = true;
     pendingAction = false;
     showControls(false);
     setComposerEnabled(true);
+  };
+
+  const showUnit = async (index) => {
+    currentIndex = index;
+    activePartIndex = 0;
+    detailShown = false;
+    updateProgress(index);
+    const unit = lesson.units[index];
+    activeParts = buildUnitParts(unit, getPageSegments(unit));
+    await showUnitPart(index, 0);
   };
 
   const revealDetail = async () => {
@@ -479,7 +576,9 @@
     };
     if (detailShown) addReply("أعد شرح الفقرة الحالية", replayCurrentUnit);
     else addReply("اشرح الفقرة بتفصيل أكبر", revealDetail);
-    if (currentIndex + 1 < lesson.units.length) {
+    if (activePartIndex + 1 < activeParts.length) {
+      addReply("أكمل المقطع التالي من الفقرة", () => showUnitPart(currentIndex, activePartIndex + 1));
+    } else if (currentIndex + 1 < lesson.units.length) {
       addReply("نكمل للفقرة التالية", () => advance("نكمل للفقرة التالية."));
     }
     body.append(replies);
