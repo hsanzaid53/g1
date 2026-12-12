@@ -611,3 +611,21 @@ html:has(body.tutor-page) { background: #11191b; }
 @media (max-width: 720px) {
   .tutor-main, .tutor-workspace { min-height: calc(100svh - 60px); }
 }
+
+.lecture-title-line>strong { min-width: 0; }
+.lecture-new-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 7px;
+  color: #356b4b;
+  background: #e8f4ec;
+  border: 1px solid #d2e7d8;
+  border-radius: 999px;
+  font-size: .64rem;
+  font-weight: 750;
+  line-height: 1.2;
+}
+@media (max-width: 460px) {
+  .lecture-new-badge { padding: 2px 6px; font-size: .58rem; }
+}
