@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10191d">
+  <meta name="description" content="امتحان المصطلحات الطبية للمحاضرتين الأولى والثانية.">
+  <title>امتحان المصطلحات الطبية — المجموعة الأولى</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/exam.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/sheets-config.js" defer></script>
+  <script src="js/terminology-exam.js" defer></script>
+</head>
+<body class="exam-page inner-page" data-page="terminology-exam">
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="index.html" aria-label="المجموعة الأولى — الرئيسية"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="13.5" r="4.25"/><circle cx="12.5" cy="17.5" r="3.25"/><circle cx="35.5" cy="17.5" r="3.25"/><path d="M14.5 37c0-6.3 4.1-10.5 9.5-10.5s9.5 4.2 9.5 10.5M4.5 37c0-4.2 2.7-7.3 6.8-7.8m27.9 7.8c0-4.2-2.7-7.3-6.8-7.8M10 40h28"/></svg></span><span class="brand-copy"><strong data-group-name>المجموعة الأولى</strong><small data-group-tagline>منصة طلبة التمريض</small></span></a>
+    <a class="back-link" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7M9 12h11"/></svg><span>العودة للرئيسية</span></a>
+  </div></header>
+  <main class="exam-main">
+    <nav class="breadcrumb" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><span aria-hidden="true">/</span><span>الامتحانات</span></nav>
+
+    <section class="exam-panel exam-intro" id="exam-start">
+      <div class="exam-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 6h16l8 8v25a3 3 0 0 1-3 3H14a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4Z"/><path d="M29 7v9h9M16 25l3 3 6-7m3 5h4M16 34l3 3 6-7m3 5h4"/></svg></div>
+      <p class="exam-kicker">اختبر معلوماتك</p>
+      <h1>امتحان المصطلحات الطبية</h1>
+      <p class="exam-subtitle">المحاضرتان الأولى والثانية</p>
+      <div class="exam-facts"><span><b>١٠</b> فقرات</span><i></i><span><b>٥</b> دقائق</span><i></i><span><b>١٠</b> درجات</span></div>
+      <p class="exam-score-explanation">السؤال الأول: ٥ درجات · السؤال الثاني: ٥ درجات · درجة واحدة لكل فقرة</p>
+      <form id="exam-start-form" class="exam-name-form">
+        <label for="student-full-name">اكتب اسمك الثلاثي للبدء</label>
+        <div class="name-entry"><input id="student-full-name" name="studentName" type="text" autocomplete="name" maxlength="140" placeholder="الاسم الثلاثي" required><button class="exam-primary-button" type="submit">ابدأ الامتحان <span aria-hidden="true">←</span></button></div>
+        <small id="name-error" class="field-error" hidden>اكتب الاسم الثلاثي قبل البدء.</small>
+      </form>
+      <p class="exam-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg> يبدأ المؤقت بعد الضغط على «ابدأ الامتحان»، ويُسلّم الامتحان تلقائيًا عند انتهاء الوقت.</p>
+    </section>
+
+    <section class="exam-workspace" id="exam-paper" hidden>
+      <div class="exam-sticky-bar"><div class="student-chip"><span class="student-chip-icon" aria-hidden="true">ط</span><span><small>الطالب</small><strong id="student-name-display"></strong></span></div><div class="exam-timer" role="timer" aria-live="off"><span class="timer-caption">الوقت المتبقي</span><strong id="exam-timer">05:00</strong></div></div>
+      <form id="terminology-exam-form" autocomplete="off">
+        <section class="question-section">
+          <div class="question-heading"><span class="question-number">١</span><div><p>السؤال الأول <span>اختيار من متعدد</span></p><h2>اختر التعريف الصحيح لكل مصطلح</h2></div><strong class="question-points">٥ درجات</strong></div>
+          <fieldset class="exam-question"><legend><span>&#x0661;</span> Read the definition and choose the term it describes.</legend><p class="definition-statement" lang="en">Language that is used to describe anatomical structures, processes, conditions, medical procedures, and treatments.</p><div class="definition-choices"><label><input type="radio" name="definition-1" data-question="Q1-1" value="medical-terminology"><span class="choice-letter">A</span><span>Medical terminology</span></label><label><input type="radio" name="definition-1" data-question="Q1-1" value="root"><span class="choice-letter">B</span><span>Root</span></label><label><input type="radio" name="definition-1" data-question="Q1-1" value="prefix"><span class="choice-letter">C</span><span>Prefix</span></label><label><input type="radio" name="definition-1" data-question="Q1-1" value="suffix"><span class="choice-letter">D</span><span>Suffix</span></label><label><input type="radio" name="definition-1" data-question="Q1-1" value="compound"><span class="choice-letter">E</span><span>Compound word</span></label></div></fieldset>
+          <fieldset class="exam-question"><legend><span>&#x0662;</span> Read the definition and choose the term it describes.</legend><p class="definition-statement" lang="en">The main part of a word. It is derived from a source language such as Greek or Latin and usually describes a body part.</p><div class="definition-choices"><label><input type="radio" name="definition-2" data-question="Q1-2" value="prefix"><span class="choice-letter">A</span><span>Prefix</span></label><label><input type="radio" name="definition-2" data-question="Q1-2" value="suffix"><span class="choice-letter">B</span><span>Suffix</span></label><label><input type="radio" name="definition-2" data-question="Q1-2" value="compound"><span class="choice-letter">C</span><span>Compound word</span></label><label><input type="radio" name="definition-2" data-question="Q1-2" value="root"><span class="choice-letter">D</span><span>Root</span></label><label><input type="radio" name="definition-2" data-question="Q1-2" value="medical-terminology"><span class="choice-letter">E</span><span>Medical terminology</span></label></div></fieldset>
+          <fieldset class="exam-question"><legend><span>&#x0663;</span> Read the definition and choose the term it describes.</legend><p class="definition-statement" lang="en">A word part added in front of a term to give additional information about an organ location, the number of parts, or time involved.</p><div class="definition-choices"><label><input type="radio" name="definition-3" data-question="Q1-3" value="root"><span class="choice-letter">A</span><span>Root</span></label><label><input type="radio" name="definition-3" data-question="Q1-3" value="medical-terminology"><span class="choice-letter">B</span><span>Medical terminology</span></label><label><input type="radio" name="definition-3" data-question="Q1-3" value="compound"><span class="choice-letter">C</span><span>Compound word</span></label><label><input type="radio" name="definition-3" data-question="Q1-3" value="suffix"><span class="choice-letter">D</span><span>Suffix</span></label><label><input type="radio" name="definition-3" data-question="Q1-3" value="prefix"><span class="choice-letter">E</span><span>Prefix</span></label></div></fieldset>
+          <fieldset class="exam-question"><legend><span>&#x0664;</span> Read the definition and choose the term it describes.</legend><p class="definition-statement" lang="en">A word part attached to the end of a word root to add meaning such as a condition, disease process, or procedure.</p><div class="definition-choices"><label><input type="radio" name="definition-4" data-question="Q1-4" value="medical-terminology"><span class="choice-letter">A</span><span>Medical terminology</span></label><label><input type="radio" name="definition-4" data-question="Q1-4" value="root"><span class="choice-letter">B</span><span>Root</span></label><label><input type="radio" name="definition-4" data-question="Q1-4" value="prefix"><span class="choice-letter">C</span><span>Prefix</span></label><label><input type="radio" name="definition-4" data-question="Q1-4" value="compound"><span class="choice-letter">D</span><span>Compound word</span></label><label><input type="radio" name="definition-4" data-question="Q1-4" value="suffix"><span class="choice-letter">E</span><span>Suffix</span></label></div></fieldset>
+          <fieldset class="exam-question"><legend><span>&#x0665;</span> Read the definition and choose the term it describes.</legend><p class="definition-statement" lang="en">A medical term formed by linking one stem word to another stem word, often using a combining vowel.</p><div class="definition-choices"><label><input type="radio" name="definition-5" data-question="Q1-5" value="medical-terminology"><span class="choice-letter">A</span><span>Medical terminology</span></label><label><input type="radio" name="definition-5" data-question="Q1-5" value="compound"><span class="choice-letter">B</span><span>Compound word</span></label><label><input type="radio" name="definition-5" data-question="Q1-5" value="root"><span class="choice-letter">C</span><span>Root</span></label><label><input type="radio" name="definition-5" data-question="Q1-5" value="prefix"><span class="choice-letter">D</span><span>Prefix</span></label><label><input type="radio" name="definition-5" data-question="Q1-5" value="suffix"><span class="choice-letter">E</span><span>Suffix</span></label></div></fieldset>
+        </section>
+
+        <section class="question-section">
+          <div class="question-heading"><span class="question-number">٢</span><div><p>السؤال الثاني <span>اكتب المصطلح الطبي</span></p><h2>اقرأ المعنى بالإنجليزية واكتب الجزء الطبي المناسب</h2></div><strong class="question-points">٥ درجات</strong></div>
+          <div class="short-question"><label for="short-1"><span>١</span><b>Bladder</b><small>Root</small></label><input id="short-1" type="text" maxlength="100" placeholder="Write the medical root"></div>
+          <div class="short-question"><label for="short-2"><span>٢</span><b>Abdomen</b><small>Root</small></label><input id="short-2" type="text" maxlength="100" placeholder="Write the medical root"></div>
+          <div class="short-question"><label for="short-3"><span>٣</span><b>Around</b><small>Prefix</small></label><input id="short-3" type="text" maxlength="100" placeholder="Write the medical prefix"></div>
+          <div class="short-question"><label for="short-4"><span>٤</span><b>Inflammation</b><small>Suffix</small></label><input id="short-4" type="text" maxlength="100" placeholder="Write the medical suffix"></div>
+          <div class="short-question"><label for="short-5"><span>٥</span><b>Inflammation of the stomach and intestine</b><small>Compound term</small></label><input id="short-5" type="text" maxlength="140" placeholder="Write the medical term"></div>
+        </section>
+        <div class="exam-submit-row"><p>تأكد من إجاباتك قبل التسليم. لا يمكن تعديلها بعد الإنهاء.</p><button class="exam-primary-button" type="submit">تسليم الامتحان <span aria-hidden="true">←</span></button></div>
+      </form>
+    </section>
+
+    <section class="exam-panel result-panel" id="exam-result" hidden><div class="result-icon" aria-hidden="true">✓</div><p class="exam-kicker">اكتمل الامتحان</p><h1>أحسنت، <span id="student-name-display-result"></span></h1><strong class="result-score" id="exam-score">0 / 10</strong><p id="exam-score-note"></p><div id="submission-status" class="submission-status" aria-live="polite"></div><a class="exam-secondary-button" href="index.html">العودة للرئيسية</a></section>
+  </main>
+  <footer class="inner-footer"><a href="index.html">المجموعة الأولى</a><span>امتحان تدريبي في المصطلحات الطبية</span></footer>
+</body>
+</html>
