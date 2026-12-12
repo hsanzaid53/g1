@@ -291,7 +291,9 @@ window.G1HubData = {
               type: "PDF",
               url: "files/Biochemistry/Biochemistry-Lecture-2-Enzymes.pdf",
               downloadName: "Biochemistry-Lecture-2-Enzymes.pdf",
-              translationUnavailable: true,
+              translatedUrl: "files-translated/Biochemistry/Biochemistry-Lecture-2-Enzymes-Arabic.pdf",
+              translatedDownloadName: "Biochemistry-Lecture-2-Enzymes-Arabic.pdf",
+              tutorId: "biochemistry-theory-lecture-2",
               isNew: true
             }
           ]
