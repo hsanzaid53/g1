@@ -55,7 +55,7 @@
     svg.setAttribute("fill", "none");
     svg.setAttribute("aria-hidden", "true");
     const paths = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    paths.setAttribute("d", "M5 10.5a7 7 0 0 1 14 0v2a7 7 0 0 1-7 7h-2l-4 2v-4.1A6.9 6.9 0 0 1 5 12.5v-2Zm4 4c1.8 1.5 4.2 1.5 6 0m-5-3.5h.01m4 0h.01m4-6.5.6 1.7 1.9.8-1.9.7L18 9.5l-.6-1.8-1.9-.7 1.9-.8L18 4.5Z");
+    paths.setAttribute("d", "M16 4.5a9.5 9.5 0 0 0-9.2 11.8 7.1 7.1 0 0 0 6.9 8.5H16m0-20.3a9.5 9.5 0 0 1 9.2 11.8 7.1 7.1 0 0 1-6.9 8.5H16m0-20.3v20.3m-5.3-15.5 3.2 2.2-2.7 3.2 3.4 2.2m7.7-7.6-3.2 2.2 2.7 3.2-3.4 2.2");
     svg.append(paths);
     avatar.append(svg);
     return avatar;
@@ -63,11 +63,11 @@
 
   const addMessage = (role, label) => {
     const message = make("article", `tutor-message tutor-message--${role}`);
-    message.setAttribute("aria-label", role === "assistant" ? "رسالة من مساعد الشرح" : "رسالتك");
+    message.setAttribute("aria-label", role === "assistant" ? "رسالة من مِداد" : "رسالتك");
     const avatar = role === "assistant" ? makeAvatar() : make("span", "tutor-message-avatar tutor-message-avatar--student", "أنت");
     const body = make("div", "tutor-message-body");
     const heading = make("div", "tutor-message-heading");
-    heading.append(make("strong", "tutor-message-name", role === "assistant" ? "مساعد الشرح" : "أنت"));
+    heading.append(make("strong", "tutor-message-name", role === "assistant" ? "مِداد" : "أنت"));
     if (label) heading.append(make("span", "tutor-message-context", label));
     body.append(heading);
     message.append(avatar, body);
@@ -434,9 +434,9 @@
     scrollToLatest();
 
     await new Promise((resolve) => window.setTimeout(resolve, 520));
-    const { body } = addMessage("assistant", "مساعد شرح المحاضرة");
-    const reply = "أفهم سؤالك. أنا مساعد دراسي برمجني حسن زيد خصيصًا حتى أشرح لك محتوى هذه المحاضرة خطوة بخطوة. دوري هنا هو شرح الدرس المُعدّ داخل المنصة، وما برمجني حسن زيد حتى أجاوب عن المحادثات الحرة أو الأسئلة الخارجة عن محتوى المحاضرة؛ لذلك ما راح أخمّن عليك أو أقدّم معلومة غير موثوقة. أقدر أوضح الفقرة الحالية بتفصيل أكبر أو نكمل للفقرة التالية.";
-    const complete = await addStreamSection(body, "توضيح", reply, "tutor-answer-summary", "rtl");
+    const { body } = addMessage("assistant", "مِداد الدراسي");
+    const reply = "وصلتني رسالتك، وخلّيني أوضح لك شلون أقدر أساعدك 🌿\n\nأنا مِداد، جهزني حسن حتى أشرح لك المحاضرات المضافة هنا فقرةً فقرة. أقدر أوضح الفقرة الحالية بتفصيل أكثر، أبسّط فكرتها، أو أتابع وياك للفقرة التالية.\n\nأما الأسئلة الخارجة عن محتوى المحاضرة، فما عندي معلومات كافية حتى أجاوبك بثقة، وما أحب أعطيك جوابًا بالتخمين.";
+    const complete = await addStreamSection(body, "أقدر أساعدك بهالطريقة", reply, "tutor-answer-summary", "rtl");
     if (!complete) return;
     typing.hidden = true;
     pendingAction = false;
@@ -524,11 +524,11 @@
   };
 
   const showAssistantChoices = (prompt, choices, onChoose) => {
-    const { body } = addMessage("assistant", "مساعد الذكاء الاصطناعي");
+    const { body } = addMessage("assistant", "مِداد الدراسي");
     body.append(make("p", "tutor-answer-text tutor-selection-prompt", prompt));
     const replies = make("div", "tutor-quick-replies tutor-assistant-choices");
     replies.setAttribute("role", "group");
-    replies.setAttribute("aria-label", "خيارات مساعد الشرح");
+    replies.setAttribute("aria-label", "خيارات مِداد");
     let choosing = false;
     choices.forEach((choice) => {
       const button = make("button", "tutor-quick-reply", choice.label || choice.name || choice.title);
@@ -572,34 +572,44 @@
     const catalog = buildTutorCatalog();
     const brandName = document.querySelector(".tutor-brand strong");
     const brandContext = document.getElementById("tutor-brand-context");
-    if (brandName) brandName.textContent = "مساعد الذكاء الاصطناعي";
-    if (brandContext) brandContext.textContent = "شرح المحاضرات";
-    document.title = "مساعد الذكاء الاصطناعي — المجموعة الأولى";
-    document.getElementById("tutor-page-title").textContent = "مساعد الذكاء الاصطناعي";
-    document.getElementById("tutor-page-description").textContent = "اختر المادة والقسم والمحاضرة لبدء الشرح.";
+    if (brandName) brandName.textContent = "مِداد";
+    if (brandContext) brandContext.textContent = "مساعدك الدراسي";
+    document.title = "مِداد الدراسي — المجموعة الأولى";
+    document.getElementById("tutor-page-title").textContent = "مِداد الدراسي";
+    document.getElementById("tutor-page-description").textContent = "شرح تفاعلي للمحاضرات خطوة بخطوة.";
     document.getElementById("tutor-return-link").href = "index.html";
     document.getElementById("tutor-return-link").lastElementChild.textContent = "الرئيسية";
     document.getElementById("tutor-source-link").hidden = true;
     restartButton.hidden = true;
     progressArea.hidden = true;
-    emptyState.hidden = true;
-    log.hidden = false;
+    emptyState.hidden = false;
+    log.hidden = true;
     composer.hidden = true;
     typing.hidden = true;
     workspaceFooter.hidden = true;
 
-    const prompt = catalog.length
-      ? "هلا بيك، أنا مساعد تعليمي برمجني حسن زيد حتى أشرح لك محتوى المحاضرات المجهزة. شنو المادة اللي تحب أبدأ بيها؟ اختَر من القائمة."
+    document.getElementById("tutor-empty-title").textContent = "شنو تحب تتعلم اليوم؟";
+    document.querySelector(".tutor-empty-description").textContent = catalog.length
+      ? "اختَر مادة ومحاضرة، ومِداد يشرحها لك فقرة فقرة. وتكدر تطلب شرحًا أوضح بأي وقت."
       : "ماكو حاليًا مواد مرتبطة بشرح جاهز.";
-    showAssistantChoices(prompt, catalog.map((subject) => ({ ...subject, label: subject.name })), (subject) => {
-      if (subject.categories.length > 1) {
-        showAssistantChoices(`تمام، بمادة ${subject.name} عدنا أكثر من قسم. تختار النظري لو العملي؟`, subject.categories.map((category) => ({ ...category, label: category.name })), (category) => {
-          askForTutorItem(subject, category);
-        });
-      } else {
-        askForTutorItem(subject, subject.categories[0]);
-      }
-    });
+    startButton.hidden = !catalog.length;
+    startButton.disabled = false;
+    startButton.lastChild.textContent = "ابدأ محادثة جديدة";
+    document.getElementById("tutor-scope-note").textContent = "مِداد يشرح المحتوى الدراسي المُعدّ داخل المنصة. ابدأ محادثة واختَر المادة والمحاضرة.";
+    startButton.addEventListener("click", () => {
+      emptyState.hidden = true;
+      log.hidden = false;
+      const prompt = "هلا بيك، أنا مِداد، مساعدك الدراسي. اختَر المادة اللي تحب نبدأ بيها:";
+      showAssistantChoices(prompt, catalog.map((subject) => ({ ...subject, label: subject.name })), (subject) => {
+        if (subject.categories.length > 1) {
+          showAssistantChoices(`بمادة ${subject.name} عدنا أكثر من قسم. تختار النظري لو العملي؟`, subject.categories.map((category) => ({ ...category, label: category.name })), (category) => {
+            askForTutorItem(subject, category);
+          });
+        } else {
+          askForTutorItem(subject, subject.categories[0]);
+        }
+      });
+    }, { once: true });
   };
 
   const askForTutorItem = (subject, category) => {
@@ -624,7 +634,7 @@
     startAssistantFlow();
   } else if (sectionPickerMode) {
     const pageTitle = rootLesson.pickerTitle || "اختيار قسم من التشريح";
-    document.title = `${pageTitle} — مساعد الشرح`;
+    document.title = `${pageTitle} — مِداد`;
     document.getElementById("tutor-page-title").textContent = pageTitle;
     document.getElementById("tutor-page-description").textContent = rootLesson.pickerDescription || "اختر موضوعًا واحدًا، وسأشرح محتواه بالترتيب.";
     document.getElementById("tutor-empty-title").textContent = rootLesson.pickerEmptyTitle || "من أي موضوع نبدأ؟";
@@ -659,18 +669,22 @@
     document.getElementById("tutor-page-title").textContent = "المحاضرة غير متاحة للشرح";
     document.getElementById("tutor-page-description").textContent = "ارجع إلى صفحة المادة واختر محاضرة متاحة.";
     document.getElementById("tutor-empty-title").textContent = "المحاضرة غير متاحة";
+    document.querySelector(".tutor-empty-description").textContent = "ارجع إلى صفحة المادة واختَر محتوى مضافًا للشرح.";
     startButton.disabled = true;
   } else {
-    document.title = `${lesson.title} — مساعد الشرح`;
+    document.title = `${lesson.title} — مِداد`;
     document.getElementById("tutor-page-title").textContent = lesson.title;
     document.getElementById("tutor-page-description").textContent = lesson.subtitle;
+    document.getElementById("tutor-empty-title").textContent = "نبدأ شرح المحاضرة؟";
+    document.querySelector(".tutor-empty-description").textContent = `${lesson.title}. راح نمشي على الفقرات بالترتيب، مع النص والترجمة والشرح المختصر والتفصيلي.`;
+    startButton.lastChild.textContent = "ابدأ شرح المحاضرة";
     document.getElementById("tutor-scope-note").textContent = lesson.scope;
     document.getElementById("tutor-return-link").href = fromAssistant ? "lecture-tutor.html?mode=assistant" : lesson.returnHref;
     document.getElementById("tutor-return-link").lastElementChild.textContent = fromAssistant ? "العودة للمساعد الذكي" : lesson.returnLabel;
     if (fromAssistant) {
       const brandName = document.querySelector(".tutor-brand strong");
       const brandContext = document.getElementById("tutor-brand-context");
-      if (brandName) brandName.textContent = "مساعد الذكاء الاصطناعي";
+      if (brandName) brandName.textContent = "مِداد";
       if (brandContext) brandContext.textContent = "شرح تفاعلي للمقرر";
     }
     document.getElementById("tutor-source-link").href = lesson.sourceUrl || "files/Medical-Terminology/Medical-Terminology-Lectures-1-and-2.pdf";
