@@ -85,8 +85,8 @@
   const streamText = (node, text) => {
     const version = streamVersion;
     const characters = graphemes(text);
-    const chunkSize = characters.length > 700 ? 8 : characters.length > 160 ? 4 : 2;
-    const delay = characters.length > 700 ? 9 : characters.length > 160 ? 12 : 20;
+    const chunkSize = characters.length > 200 ? 8 : characters.length > 80 ? 5 : 2;
+    const delay = characters.length > 200 ? 10 : characters.length > 80 ? 13 : 20;
     node.classList.add("tutor-streaming");
     node.textContent = "";
     return new Promise((resolve) => {
@@ -117,44 +117,78 @@
     return streamText(paragraph, text);
   };
 
-  const splitReadableText = (text, maximum = 520) => {
-    const paragraphs = String(text || "").split(/\r?\n+/).map((part) => part.trim()).filter(Boolean);
+  const splitReadableText = (text, maximum = 240) => {
+    const normalized = String(text || "").replace(/\s+/g, " ").trim();
+    if (!normalized) return [""];
+
+    const sentences = [];
+    let start = 0;
+    for (let index = 0; index < normalized.length; index += 1) {
+      const mark = normalized[index];
+      if (!".!?؟".includes(mark) || (index + 1 < normalized.length && !/\s/.test(normalized[index + 1]))) continue;
+      if (mark === ".") {
+        const previous = normalized.slice(start, index + 1);
+        const next = normalized.slice(index + 1).trimStart();
+        const token = (previous.match(/(?:^|\s)([A-Za-z.]+)\.$/) || [])[1] || "";
+        const abbreviation = /^(?:dr|mr|mrs|ms|prof|fig|no|approx|etc|vs|e\.g|i\.e|mm|cm|kg|mg|ml|sec|min|hr|c|l|t)$/i.test(token);
+        const decimalPoint = /\d$/.test(previous) && /^\d/.test(next);
+        const numberedList = /^\d+$/.test(previous.trim());
+        if (abbreviation || decimalPoint || numberedList) continue;
+        if (next && !/^[A-Z0-9\u0600-\u06FF("“]/u.test(next)) continue;
+      }
+      const sentence = normalized.slice(start, index + 1).trim();
+      if (sentence) sentences.push(sentence);
+      start = index + 1;
+      while (start < normalized.length && /\s/.test(normalized[start])) start += 1;
+      index = start - 1;
+    }
+    const remainder = normalized.slice(start).trim();
+    if (remainder) sentences.push(remainder);
+
     const chunks = [];
     let current = "";
     const flush = () => {
       if (current) chunks.push(current);
       current = "";
     };
-
-    paragraphs.forEach((paragraph) => {
-      const words = paragraph.split(/\s+/);
-      let firstWord = true;
-      for (const word of words) {
+    const appendWords = (sentence) => {
+      for (const word of sentence.split(/\s+/)) {
         if (word.length > maximum) {
           flush();
-          for (let offset = 0; offset < word.length; offset += maximum) {
-            chunks.push(word.slice(offset, offset + maximum));
-          }
-          firstWord = false;
+          for (let offset = 0; offset < word.length; offset += maximum) chunks.push(word.slice(offset, offset + maximum));
           continue;
         }
-        const separator = current ? (firstWord ? "\n" : " ") : "";
-        const next = `${current}${separator}${word}`;
-        if (next.length > maximum) flush();
-        current = current ? `${current}${separator}${word}` : word;
-        firstWord = false;
+        if (current && current.length + word.length + 1 > maximum) flush();
+        current = current ? `${current} ${word}` : word;
+      }
+    };
+
+    sentences.forEach((sentence) => {
+      if (sentence.length > maximum) {
+        flush();
+        appendWords(sentence);
+      } else if (current && current.length + sentence.length + 1 > maximum) {
+        flush();
+        current = sentence;
+      } else {
+        current = current ? `${current} ${sentence}` : sentence;
       }
     });
     flush();
-    return chunks.length ? chunks : [""];
+    return chunks.length ? chunks : [normalized];
   };
 
   const addChunkedSections = async (body, title, text, className, direction) => {
-    const chunks = splitReadableText(text);
-    for (let index = 0; index < chunks.length; index += 1) {
-      const chunkTitle = chunks.length > 1 ? `${title} · ${index + 1}/${chunks.length}` : title;
-      const complete = await addStreamSection(body, chunkTitle, chunks[index], className, direction);
-      if (!complete) return false;
+    const section = make("section", `tutor-answer-section ${className || ""}`.trim());
+    section.append(make("h3", "tutor-answer-label", title));
+    body.append(section);
+    scrollToLatest();
+
+    for (const chunk of splitReadableText(text)) {
+      const paragraph = make("p", "tutor-answer-text");
+      paragraph.dir = direction || "rtl";
+      section.append(paragraph);
+      if (!await streamText(paragraph, chunk)) return false;
     }
     return true;
   };
