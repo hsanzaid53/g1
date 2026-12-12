@@ -105,7 +105,12 @@
         ? "تم رفع محاضرة جديدة"
         : latestUploads.length === 2 ? "تم رفع محاضرتين جديدتين" : "تم رفع محاضرات جديدة";
     }
-    if (announcementLink) announcementLink.hidden = latestUploads.length === 0;
+    if (announcementLink) {
+      announcementLink.hidden = latestUploads.length === 0;
+      announcementLink.href = latestUploads.length === 1 && latestUploads[0].href
+        ? latestUploads[0].href
+        : "updates.html";
+    }
 
     renderSocialLinks();
   };
@@ -403,6 +408,12 @@
       const title = document.createElement("strong");
       title.textContent = lecture.title;
       titleLine.append(title);
+      if (lecture.isNew) {
+        const newBadge = document.createElement("span");
+        newBadge.className = "lecture-new-badge";
+        newBadge.textContent = "جديد";
+        titleLine.append(newBadge);
+      }
       details.append(titleLine);
       if (lecture.type) {
         const type = document.createElement("small");

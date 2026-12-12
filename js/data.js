@@ -291,7 +291,8 @@ window.G1HubData = {
               type: "PDF",
               url: "files/Biochemistry/Biochemistry-Lecture-2-Enzymes.pdf",
               downloadName: "Biochemistry-Lecture-2-Enzymes.pdf",
-              translationUnavailable: true
+              translationUnavailable: true,
+              isNew: true
             }
           ]
         },
@@ -522,18 +523,11 @@ window.G1HubData = {
   ],
   latestLectures: [
     {
-      course: "المصطلحات الطبية",
-      lecture: "المحاضرة الثالثة",
-      announcementLabel: "المصطلحات الطبية · الثالثة",
-      title: "أجهزة الجسم (Organ Systems of the Body)",
-      href: "subject.html?id=medical-terminology#lecture-3"
-    },
-    {
-      course: "التمريض الباطني الجراحي العملي",
-      lecture: "المحاضرة الثالثة",
-      announcementLabel: "الباطني العملي · الثالثة",
-      title: "مقياس غلاسكو للغيبوبة والعلاج بالأكسجين (Glasgow Coma Scale and Oxygen Therapy)",
-      href: "subject.html?id=medical-surgical-practical#lecture-3"
+      course: "الكيمياء الحياتية النظري",
+      lecture: "المحاضرة الثانية",
+      announcementLabel: "الكيمياء الحياتية النظري · الثانية",
+      title: "الإنزيمات (Enzymes)",
+      href: "subject.html?id=biochemistry-theory#lecture-2"
     }
   ],
   notes: []
