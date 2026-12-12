@@ -284,6 +284,14 @@ window.G1HubData = {
               translatedUrl: "files-translated/Biochemistry/Biochemistry-Lecture-1-Carbohydrates.pdf",
               translatedDownloadName: "Biochemistry-Lecture-1-Carbohydrates-Arabic.pdf",
               tutorId: "biochemistry-theory-lecture-1"
+            },
+            {
+              number: 2,
+              title: "المحاضرة الثانية - Enzymes",
+              type: "PDF",
+              url: "files/Biochemistry/Biochemistry-Lecture-2-Enzymes.pdf",
+              downloadName: "Biochemistry-Lecture-2-Enzymes.pdf",
+              translationUnavailable: true
             }
           ]
         },
