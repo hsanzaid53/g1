@@ -25,7 +25,7 @@
     download: '<path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/>',
     schedule: '<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M3.5 9.5h17M7.5 13h3m3 0h3m-9 4h3m3 0h3"/>',
     file: '<path d="M7 3.5h7l4.5 4.5v12H7a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z"/><path d="M14 4v4h4M8.5 13h7m-7 3.5h7"/>',
-    assistant: '<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/>',
+    assistant: '<path d="M12 3.4a7.1 7.1 0 0 0-6.7 9.5 5.5 5.5 0 0 0 5.2 7.3H12m0-16.8a7.1 7.1 0 0 1 6.7 9.5 5.5 5.5 0 0 1-5.2 7.3H12m0-16.8v16.8m-3.8-13 2.3 1.6-2 2.4 2.5 1.6m5.6-5.6-2.3 1.6 2 2.4-2.5 1.6"/><circle cx="8.5" cy="8" r=".65"/><circle cx="15.5" cy="8" r=".65"/>',
   };
 
   const makeIcon = (name, className = "") => {
@@ -55,7 +55,7 @@
     groupCards.push({ id: "students", name: "طلاب المجموعة الأولى (G1)", description: `${students.length} طالباً وطالبة`, icon: "students", color: "#578174", isStudents: true });
     if (data.schedule) groupCards.push({ ...data.schedule, id: "schedule", isSchedule: true });
     groupCards.push({ id: "notes", name: "الملاحظات", description: "تنبيهات المجموعة ومواعيدها", icon: "notes", color: "#a07b52", isNotes: true });
-    groupCards.push({ id: "ai-tutor", name: "مساعد الذكاء الاصطناعي", description: "اختر مادة ومحاضرة وابدأ الشرح", icon: "assistant", color: "#587f72", isAssistant: true });
+    groupCards.push({ id: "ai-tutor", name: "مِداد الدراسي", description: "رفيقك لشرح المحاضرات خطوة بخطوة", icon: "assistant", color: "#587f72", isAssistant: true });
     document.querySelector("#course-count").textContent = String(courses.length).padStart(2, "0");
 
     const renderCards = (items, target) => {
