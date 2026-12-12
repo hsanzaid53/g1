@@ -7,6 +7,7 @@
   <meta name="description" content="شرح تفاعلي للمصطلحات الطبية، فقرةً فقرةً.">
   <title>شرح المحاضرة — المجموعة الأولى</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tutor-chat.css">
   <script src="js/data.js" defer></script>
   <script src="js/lecture-page-content.js" defer></script>
   <script src="js/medical-terminology-tutor.js" defer></script>
@@ -25,8 +26,8 @@
   <header class="tutor-topbar">
     <div class="tutor-topbar-inner">
       <a class="tutor-brand" href="index.html" aria-label="العودة للرئيسية">
-        <span class="tutor-assistant-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 10.5a7 7 0 0 1 14 0v2a7 7 0 0 1-7 7h-2l-4 2v-4.1A6.9 6.9 0 0 1 5 12.5v-2Z"/><path d="M9 11h.01M15 11h.01M9 14.5c1.8 1.5 4.2 1.5 6 0M18 5l.6 1.7L20.5 7.5l-1.9.7L18 10l-.6-1.8-1.9-.7 1.9-.8L18 5Z"/></svg></span>
-        <span><strong>مساعد الشرح</strong><small id="tutor-brand-context">المصطلحات الطبية</small></span>
+        <span class="tutor-assistant-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 4.5a9.5 9.5 0 0 0-9.2 11.8 7.1 7.1 0 0 0 6.9 8.5H16m0-20.3a9.5 9.5 0 0 1 9.2 11.8 7.1 7.1 0 0 1-6.9 8.5H16m0-20.3v20.3m-5.3-15.5 3.2 2.2-2.7 3.2 3.4 2.2m7.7-7.6-3.2 2.2 2.7 3.2-3.4 2.2"/><circle cx="10.7" cy="10.2" r="1"/><circle cx="21.3" cy="10.2" r="1"/><circle cx="16" cy="24.7" r="1"/></svg></span>
+        <span><strong>مِداد</strong><small id="tutor-brand-context">مساعدك الدراسي</small></span>
       </a>
       <div class="tutor-topbar-actions">
         <a class="tutor-back-link" id="tutor-return-link" href="subject.html?id=medical-terminology"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7M9 12h11"/></svg><span>صفحة المادة</span></a>
@@ -35,6 +36,12 @@
   </header>
 
   <main class="tutor-main" id="tutor-workspace">
+    <aside class="tutor-sidebar" aria-label="قائمة مِداد">
+      <a class="tutor-new-chat" href="lecture-tutor.html?mode=assistant"><span aria-hidden="true">＋</span> محادثة جديدة</a>
+      <div class="tutor-sidebar-section"><span>مساحة الشرح</span><p>اختر مادة ومحاضرة، ومِداد يمشي وياك خطوة بخطوة.</p></div>
+      <a class="tutor-sidebar-home" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 10 8-6 8 6v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9Z"/></svg>الصفحة الرئيسية</a>
+      <div class="tutor-sidebar-profile"><span class="profile-mark" aria-hidden="true">م</span><span><strong>مِداد الدراسي</strong><small>شرح محاضرات المجموعة</small></span></div>
+    </aside>
     <section class="tutor-workspace" aria-label="محادثة شرح المحاضرة">
       <header class="tutor-session-header">
         <span class="tutor-session-title"><strong id="tutor-page-title">شرح المحاضرة الأولى</strong><small id="tutor-page-description">النص وترجمته على أجزاء قصيرة، وبعدها شرح مبسط ومفصل.</small></span>
@@ -50,6 +57,7 @@
       </div>
 
       <section class="tutor-empty-state" id="tutor-empty-state" aria-labelledby="tutor-empty-title">
+        <span class="tutor-empty-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 4.5a9.5 9.5 0 0 0-9.2 11.8 7.1 7.1 0 0 0 6.9 8.5H16m0-20.3a9.5 9.5 0 0 1 9.2 11.8 7.1 7.1 0 0 1-6.9 8.5H16m0-20.3v20.3m-5.3-15.5 3.2 2.2-2.7 3.2 3.4 2.2m7.7-7.6-3.2 2.2 2.7 3.2-3.4 2.2"/><circle cx="10.7" cy="10.2" r="1"/><circle cx="21.3" cy="10.2" r="1"/><circle cx="16" cy="24.7" r="1"/></svg></span>
         <svg class="tutor-hero-illustration" viewBox="0 0 230 190" role="img" aria-label="رسم مساعد ذكي يشرح المحاضرة">
           <defs><linearGradient id="tutor-orb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a7d9cb"/><stop offset="1" stop-color="#70b7ad"/></linearGradient><linearGradient id="tutor-sheet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#edf5f2"/></linearGradient></defs>
           <circle cx="114" cy="94" r="69" fill="#edf5f1"/><circle cx="114" cy="94" r="52" fill="url(#tutor-orb)"/>
@@ -59,17 +67,17 @@
           <path d="M150 36h49a9 9 0 0 1 9 9v15a9 9 0 0 1-9 9h-9v9l-13-9h-27a9 9 0 0 1-9-9V45a9 9 0 0 1 9-9Z" fill="#fff" stroke="#dce9e4" stroke-width="2"/><path d="m166 49 2.6 6.3 6.4 2.7-6.4 2.6-2.6 6.4-2.7-6.4-6.3-2.6 6.3-2.7 2.7-6.3Z" fill="#85bdb0"/>
           <circle cx="41" cy="127" r="4" fill="#c4dcd2"/><circle cx="183" cy="132" r="5" fill="#c4dcd2"/><path d="m176 106 2 4.5 4.5 2-4.5 1.9-2 4.6-1.9-4.6-4.6-1.9 4.6-2 1.9-4.5Z" fill="#c39b5b"/>
         </svg>
-        <p class="tutor-empty-eyebrow"><span></span> مساعد دراسة تفاعلي</p>
-        <h1 id="tutor-empty-title">جاهز نبدأ؟</h1>
-        <p class="tutor-empty-description">راح أشرح لك المحاضرة خطوة خطوة. أقرأ الفقرة وترجمتها، وبعدها اختَر: تكمّل أو تطلب شرحًا أوضح.</p>
-        <button class="tutor-start-button" id="tutor-start" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg>ابدأ الشرح</button>
+        <p class="tutor-empty-eyebrow"><span></span> رفيقك في فهم المحاضرات</p>
+        <h1 id="tutor-empty-title">شنو تحب تتعلم اليوم؟</h1>
+        <p class="tutor-empty-description">اختَر مادة ومحاضرة، وأشرحها لك جزءًا جزءًا. تقدر تطلب توضيحًا أعمق بأي وقت.</p>
+        <button class="tutor-start-button" id="tutor-start" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-9-9h18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4"/></svg>ابدأ محادثة جديدة</button>
         <p class="tutor-scope-note" id="tutor-scope-note"></p>
       </section>
 
       <div class="tutor-chat-log" id="tutor-chat-log" role="log" aria-live="polite" aria-relevant="additions text" tabindex="0" hidden></div>
-      <div class="tutor-typing" id="tutor-typing" hidden aria-label="يكتب مساعد الشرح"><span></span><span></span><span></span><small>يكتب الآن</small></div>
+      <div class="tutor-typing" id="tutor-typing" hidden aria-label="يكتب مِداد"><span></span><span></span><span></span><small>يكتب الآن</small></div>
       <form class="tutor-composer" id="tutor-composer" hidden>
-        <label class="sr-only" for="tutor-composer-input">اكتب رسالة لمساعد الشرح</label>
+        <label class="sr-only" for="tutor-composer-input">اكتب رسالة لمِداد</label>
         <div class="tutor-composer-box">
           <textarea id="tutor-composer-input" rows="1" placeholder="اكتب استفسارك عن الشرح…" enterkeyhint="send" aria-describedby="tutor-composer-hint"></textarea>
           <button class="tutor-composer-send" id="tutor-composer-send" type="submit" aria-label="إرسال الرسالة" title="إرسال الرسالة">
