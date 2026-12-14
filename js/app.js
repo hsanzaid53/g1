@@ -26,6 +26,7 @@
     schedule: '<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M3.5 9.5h17M7.5 13h3m3 0h3m-9 4h3m3 0h3"/>',
     file: '<path d="M7 3.5h7l4.5 4.5v12H7a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z"/><path d="M14 4v4h4M8.5 13h7m-7 3.5h7"/>',
     assistant: '<path d="M12 3.4a7.1 7.1 0 0 0-6.7 9.5 5.5 5.5 0 0 0 5.2 7.3H12m0-16.8a7.1 7.1 0 0 1 6.7 9.5 5.5 5.5 0 0 1-5.2 7.3H12m0-16.8v16.8m-3.8-13 2.3 1.6-2 2.4 2.5 1.6m5.6-5.6-2.3 1.6 2 2.4-2.5 1.6"/><circle cx="8.5" cy="8" r=".65"/><circle cx="15.5" cy="8" r=".65"/>',
+    memories: '<path d="M8 5h10a2 2 0 0 1 2 2v10"/><rect x="4" y="8" width="14" height="12" rx="2.2"/><circle cx="8.8" cy="12" r="1.4"/><path d="m5.8 18 3.7-3.1 2.5 2 2.1-1.8 1.9 1.6M18.5 3v3m-1.5-1.5h3"/>',
   };
 
   const makeIcon = (name, className = "") => {
@@ -56,20 +57,21 @@
     if (data.schedule) groupCards.push({ ...data.schedule, id: "schedule", isSchedule: true });
     groupCards.push({ id: "notes", name: "الملاحظات", description: "تنبيهات المجموعة ومواعيدها", icon: "notes", color: "#a07b52", isNotes: true });
     groupCards.push({ id: "ai-tutor", name: "مِداد الدراسي", description: "رفيقك لشرح المحاضرات خطوة بخطوة", icon: "assistant", color: "#587f72", isAssistant: true });
+    groupCards.push({ id: "memories", name: "قسم الذكريات", description: "ترندات صور ومقاطع المجموعة", icon: "memories", color: "#c26775", isMemories: true });
     document.querySelector("#course-count").textContent = String(courses.length).padStart(2, "0");
 
     const renderCards = (items, target) => {
       if (!target) return;
       items.forEach((course, index) => {
         const card = document.createElement("a");
-        card.className = `course-card${course.isNotes ? " course-card-notes" : ""}${course.isSchedule ? " course-card-schedule" : ""}${course.isStudents ? " course-card-students" : ""}${course.isAssistant ? " course-card-assistant" : ""}`;
-        card.href = course.isAssistant ? "lecture-tutor.html?mode=assistant" : course.isStudents ? "students.html" : course.isNotes ? "notes.html" : course.isSchedule ? "schedule.html" : `subject.html?id=${encodeURIComponent(course.id)}`;
+        card.className = `course-card${course.isNotes ? " course-card-notes" : ""}${course.isSchedule ? " course-card-schedule" : ""}${course.isStudents ? " course-card-students" : ""}${course.isAssistant ? " course-card-assistant" : ""}${course.isMemories ? " course-card-memories" : ""}`;
+        card.href = course.isAssistant ? "lecture-tutor.html?mode=assistant" : course.isStudents ? "students.html" : course.isNotes ? "notes.html" : course.isSchedule ? "schedule.html" : course.isMemories ? "memories.html" : `subject.html?id=${encodeURIComponent(course.id)}`;
         card.style.setProperty("--course-accent", course.color);
         card.setAttribute("aria-label", `افتح ${course.name}`);
 
         const indexLabel = document.createElement("span");
         indexLabel.className = "course-index";
-        indexLabel.textContent = String(index + 1).padStart(2, "0");
+        indexLabel.textContent = course.isMemories ? "✦" : String(index + 1).padStart(2, "0");
         const icon = document.createElement("span");
         icon.className = "course-icon";
         icon.append(makeIcon(course.icon));
@@ -738,4 +740,5 @@
   if (page === "updates") renderLatestLectures();
   if (page === "schedule") renderSchedule();
   if (page === "students") renderStudents();
+  if (page === "memories") document.title = `قسم الذكريات — ${data.site.groupName}`;
 })();
