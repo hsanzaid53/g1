@@ -362,6 +362,14 @@ window.G1HubData = {
           translatedUrl: "files-translated/Fundamentals-of-Nursing/Fundamentals-of-Nursing-Lecture-2-Nursing-Process.pdf",
           translatedDownloadName: "Fundamentals-of-Nursing-Lecture-2-Nursing-Process-Arabic.pdf",
           tutorId: "fundamentals-lecture-2"
+        },
+        {
+          number: 3,
+          title: "المحاضرة الثالثة - Vital Signs",
+          type: "PDF",
+          url: "files/Fundamentals-of-Nursing/Fundamentals-of-Nursing-Lecture-3-Vital-Signs.pdf",
+          downloadName: "Fundamentals-of-Nursing-Lecture-3-Vital-Signs.pdf",
+          translationUnavailable: true
         }
       ]
     },
