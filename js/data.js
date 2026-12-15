@@ -296,7 +296,6 @@ window.G1HubData = {
               translatedUrl: "files-translated/Biochemistry/Biochemistry-Lecture-1-Enzymes-Arabic.pdf",
               translatedDownloadName: "Biochemistry-Lecture-1-Enzymes-Arabic.pdf",
               tutorId: "biochemistry-theory-lecture-2",
-              isNew: true
             }
           ]
         },
@@ -369,7 +368,10 @@ window.G1HubData = {
           type: "PDF",
           url: "files/Fundamentals-of-Nursing/Fundamentals-of-Nursing-Lecture-3-Vital-Signs.pdf",
           downloadName: "Fundamentals-of-Nursing-Lecture-3-Vital-Signs.pdf",
-          translationUnavailable: true
+          translatedUrl: "files-translated/Fundamentals-of-Nursing/Fundamentals-of-Nursing-Lecture-3-Vital-Signs-Arabic.pdf",
+          translatedDownloadName: "Fundamentals-of-Nursing-Lecture-3-Vital-Signs-Arabic.pdf",
+          tutorId: "fundamentals-lecture-3",
+          isNew: true
         }
       ]
     },
@@ -535,11 +537,11 @@ window.G1HubData = {
   ],
   latestLectures: [
     {
-      course: "الكيمياء الحياتية النظري",
-      lecture: "المحاضرة الأولى",
-      announcementLabel: "الكيمياء الحياتية النظري · الأولى",
-      title: "الإنزيمات (Enzymes)",
-      href: "subject.html?id=biochemistry-theory#lecture-1"
+      course: "أساسيات التمريض النظري",
+      lecture: "المحاضرة الثالثة",
+      announcementLabel: "أساسيات التمريض النظري · الثالثة",
+      title: "العلامات الحيوية (Vital Signs)",
+      href: "subject.html?id=fundamentals-of-nursing#lecture-3"
     }
   ],
   notes: []
