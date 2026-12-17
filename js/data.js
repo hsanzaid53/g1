@@ -152,6 +152,15 @@ window.G1HubData = {
           translatedUrl: "files-translated/Medical-Terminology/Medical-Terminology-Lecture-3-Organ-Systems-of-the-Body.pdf",
           translatedDownloadName: "Medical-Terminology-Lecture-3-Organ-Systems-of-the-Body-Arabic.pdf",
           tutorId: "medical-terminology-lecture-3"
+        },
+        {
+          number: 4,
+          title: "المحاضرة الرابعة - Digestive System",
+          type: "PDF",
+          url: "files/Medical-Terminology/Medical-Terminology-Lecture-4-Digestive-System.pdf",
+          downloadName: "Medical-Terminology-Lecture-4-Digestive-System.pdf",
+          translationUnavailable: true,
+          isNew: true
         }
       ]
     },
@@ -370,8 +379,7 @@ window.G1HubData = {
           downloadName: "Fundamentals-of-Nursing-Lecture-3-Vital-Signs.pdf",
           translatedUrl: "files-translated/Fundamentals-of-Nursing/Fundamentals-of-Nursing-Lecture-3-Vital-Signs-Arabic.pdf",
           translatedDownloadName: "Fundamentals-of-Nursing-Lecture-3-Vital-Signs-Arabic.pdf",
-          tutorId: "fundamentals-lecture-3",
-          isNew: true
+          tutorId: "fundamentals-lecture-3"
         }
       ]
     },
@@ -537,11 +545,11 @@ window.G1HubData = {
   ],
   latestLectures: [
     {
-      course: "أساسيات التمريض النظري",
-      lecture: "المحاضرة الثالثة",
-      announcementLabel: "أساسيات التمريض النظري · الثالثة",
-      title: "العلامات الحيوية (Vital Signs)",
-      href: "subject.html?id=fundamentals-of-nursing#lecture-3"
+      course: "المصطلحات الطبية",
+      lecture: "المحاضرة الرابعة",
+      announcementLabel: "المصطلحات الطبية · الرابعة",
+      title: "الجهاز الهضمي (Digestive System)",
+      href: "subject.html?id=medical-terminology#lecture-4"
     }
   ],
   notes: []
