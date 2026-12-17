@@ -155,11 +155,13 @@ window.G1HubData = {
         },
         {
           number: 4,
-          title: "المحاضرة الرابعة - Digestive System",
+          title: "المحاضرة الرابعة — الجهاز الهضمي (Digestive System)",
           type: "PDF",
           url: "files/Medical-Terminology/Medical-Terminology-Lecture-4-Digestive-System.pdf",
           downloadName: "Medical-Terminology-Lecture-4-Digestive-System.pdf",
-          translationUnavailable: true,
+          translatedUrl: "files-translated/Medical-Terminology/Medical-Terminology-Lecture-4-Digestive-System-Arabic.pdf",
+          translatedDownloadName: "Medical-Terminology-Lecture-4-Digestive-System-Arabic.pdf",
+          tutorId: "medical-terminology-lecture-4",
           isNew: true
         }
       ]
