@@ -494,8 +494,67 @@ window.G1HubData = {
           type: "PDF",
           url: "files/English-Language/English-Language-Lecture-1.pdf",
           downloadName: "English-Language-Lecture-1.pdf",
-          translationUnavailable: true,
-          translationMessage: "لا توجد ترجمة لهذه المادة.",
+          exerciseSolutions: [
+            {
+              title: "الورقة 11 — A: اختر الإجابة الصحيحة",
+              items: [
+                { question: "A nurse ___ patients' blood pressure every morning. (a) check · (b) checks · (c) checking", answer: "(b) checks", explanation: "A nurse مفرد، لذلك نضيف s إلى الفعل في المضارع البسيط." },
+                { question: "The laboratory ___ blood samples. (a) analyzes · (b) analyze · (c) analyzing", answer: "(a) analyzes", explanation: "The laboratory مفرد؛ نستخدم الفعل مع s." },
+                { question: "Nurses ___ patients with their daily activities. (a) helps · (b) help · (c) helping", answer: "(b) help", explanation: "Nurses جمع؛ نستخدم الفعل بصيغته الأساسية." },
+                { question: "The pharmacist ___ medicine to patients. (a) prepare · (b) prepares · (c) preparing", answer: "(b) prepares", explanation: "The pharmacist مفرد؛ نضيف s إلى prepare." },
+                { question: "Doctors ___ patients in the emergency department. (a) examines · (b) examine · (c) examining", answer: "(b) examine", explanation: "Doctors جمع؛ نستخدم examine من دون s." }
+              ]
+            },
+            {
+              title: "الورقة 11 — B: اكتب الصيغة الصحيحة للفعل",
+              items: [
+                { question: "The radiology technician (take) ___ X-rays.", answer: "The radiology technician takes X-rays.", explanation: "technician مفرد، لذا take تصبح takes." },
+                { question: "A nurse (not give) ___ medicine without a doctor's order.", answer: "A nurse does not give medicine without a doctor's order.", explanation: "مع المفرد نستخدم does not، ثم يأتي الفعل give بصيغته الأساسية." },
+                { question: "The laboratory assistant (label) ___ each blood sample.", answer: "The laboratory assistant labels each blood sample.", explanation: "assistant مفرد، لذا label تصبح labels." },
+                { question: "Does the nurse check ___ the patient's name before a procedure?", answer: "Does the nurse check the patient's name before a procedure?", explanation: "السؤال مكتمل بهذه الصياغة؛ لا نضيف فعلاً بعد check.", note: "يظهر في ورقة التمرين فراغ زائد بعد check، رغم أن الجملة مكتملة نحويًا. لذلك أُبقيت الجملة الصحيحة من دون إدخال كلمة إضافية." },
+                { question: "The doctors (meet) ___ in the conference room every Monday.", answer: "The doctors meet in the conference room every Monday.", explanation: "doctors جمع، لذا نستخدم meet بصيغته الأساسية." }
+              ]
+            },
+            {
+              title: "الورقة 11 — C: أكمل باستخدام كلمات الصندوق",
+              items: [
+                { question: "A nurse ___ in the medical ward.", answer: "works", explanation: "A nurse مفرد؛ نستخدم works." },
+                { question: "Hospital staff ___ their hands for patient care.", answer: "clean", explanation: "staff هنا جماعة العاملين؛ يناسبها clean بصيغته الأساسية." },
+                { question: "The health educator ___ patients about disease prevention.", answer: "teaches", explanation: "health educator مفرد؛ teach تصبح teaches." },
+                { question: "The reception department ___ patients when they arrive.", answer: "receives", explanation: "department مفرد؛ receive تصبح receives." },
+                { question: "The nurse ___ each patient's temperature.", answer: "checks", explanation: "The nurse مفرد؛ check تصبح checks." }
+              ]
+            },
+            {
+              title: "الورقة 12 — A: اكتب خمس جمل بالمضارع البسيط",
+              items: [
+                { question: "اكتب أي خمس جمل صحيحة بالمضارع البسيط. هذه أمثلة مقترحة:", answer: "1. I study English every day.\n2. Nurses check patients' vital signs.\n3. The doctor gives health advice.\n4. Hospital staff clean their hands before patient care.\n5. Vaccination protects children from some diseases.", explanation: "هذه أمثلة؛ يمكن كتابة جمل أخرى صحيحة. انتبه إلى إضافة s مع الفاعل المفرد مثل the doctor وvaccination." }
+              ]
+            },
+            {
+              title: "الورقة 12 — B: أكمل تمارين القواعد",
+              items: [
+                { question: "A nurse ___ patients every day. (a) care · (b) cares · (c) caring", answer: "الاختيار المقصود: (b) cares. والصياغة الصحيحة: A nurse cares for patients every day.", explanation: "نضيف s لأن A nurse مفرد.", note: "تبدو كلمة for ساقطة من نص السؤال. الفعل care عند الحديث عن تقديم الرعاية لشخص يأتي عادةً ضمن التعبير care for someone." },
+                { question: "The doctor ___ health advice. (a) give · (b) gives · (c) giving", answer: "(b) gives", explanation: "The doctor مفرد؛ نضيف s إلى give." },
+                { question: "A pharmacist ___ medicines. (a) dispense · (b) dispenses · (c) dispensing", answer: "(b) dispenses", explanation: "A pharmacist مفرد، والفعل dispense المنتهي بـ se يأخذ s هنا: dispenses." },
+                { question: "The pharmacist gives medicine. (Make the sentence negative)", answer: "The pharmacist does not give medicine. / The pharmacist doesn't give medicine.", explanation: "نستخدم does not مع المفرد، ثم نعيد الفعل إلى صيغته الأساسية give." },
+                { question: "Health educators teach hygiene. (Make the sentence negative)", answer: "Health educators do not teach hygiene. / Health educators don't teach hygiene.", explanation: "Health educators جمع؛ نستخدم do not ثم الفعل الأساسي teach." },
+                { question: "Students learn first aid. (Make question)", answer: "Do students learn first aid?", explanation: "نضع Do قبل الفاعل الجمع، ونبقي learn بصيغته الأساسية." }
+              ]
+            },
+            {
+              title: "الورقة 12 — C: أكمل الجمل باستخدام كلمات الصندوق",
+              items: [
+                { question: "The nurse works in a ___.", answer: "clinic", explanation: "العيادة مكان يعمل فيه الممرض." },
+                { question: "Good ___ prevents many diseases.", answer: "hygiene", explanation: "النظافة الجيدة تساعد على الوقاية من أمراض كثيرة." },
+                { question: "Doctors care for ___.", answer: "patients", explanation: "الأطباء يعتنون بالمرضى." },
+                { question: "___ protects children from some diseases.", answer: "Vaccination", explanation: "التطعيم يحمي الأطفال من بعض الأمراض." },
+                { question: "Good ___ helps people stay healthy.", answer: "nutrition", explanation: "التغذية الجيدة تساعد الناس على الحفاظ على صحتهم." },
+                { question: "A ___ is a person who prepares and gives prescribed medicines.", answer: "pharmacist", explanation: "الصيدلي يجهز الأدوية الموصوفة ويصرفها." },
+                { question: "A place where tests are done on blood and other samples.", answer: "Laboratory", explanation: "المختبر هو المكان الذي تُجرى فيه الفحوص على الدم والعينات الأخرى." }
+              ]
+            }
+          ],
           isNew: true
         }
       ]

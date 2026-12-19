@@ -17,6 +17,7 @@
     rights: '<path d="M12 4v15m-7-12h14M8 7l-4 7h8L8 7Zm8 0-4 7h8l-4-7ZM8 19h8m-10 2h12"/><circle cx="12" cy="4" r="1.5"/>',
     arabic: '<path d="m14.8 4.2 5 5-9.3 9.3-5.5 1.2 1.2-5.5 8.6-8.6Z"/><path d="m13.3 5.7 5 5M4 13c2-1.2 3.4-.8 4.7.2 1.4 1 2.7 1.3 4.3.4M4 17c1.2-.7 2.3-.8 3.3-.4"/>',
     english: '<path d="M4 4.5h16v12H11l-4 3.5v-3.5H4v-12Z"/><path d="m8 13 2.5-6 2.5 6m-4.2-1.7h3.4m2.8-1.1h2.2m-2.2 2.2h2.2"/>',
+    exercise: '<path d="M4.5 5.5h2v2h-2zM9.5 6.5h10M4.5 11h2v2h-2zM9.5 12h10M4.5 16.5h2v2h-2zM9.5 17.5h10"/>',
     students: '<circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.8m1.2 2.2a5 5 0 0 1 3.3 4.7"/>',
     instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r=".8" fill="currentColor" stroke="none"/>',
     telegram: '<path d="m21.2 3.4-6.6 17.2-3.5-7.2-7.3-3.5 17.4-6.5Z"/><path d="m11.1 13.4 10.1-10"/>',
@@ -261,6 +262,65 @@
     });
   };
 
+  const createExerciseSolutionsPanel = (sections) => {
+    const panel = document.createElement("section");
+    panel.className = "exercise-solutions-panel lecture-exercise-panel";
+    panel.hidden = true;
+    panel.setAttribute("aria-live", "polite");
+
+    const heading = document.createElement("div");
+    heading.className = "exercise-solutions-heading";
+    const title = document.createElement("h3");
+    title.textContent = "حل التمارين — سؤالًا سؤالًا";
+    const intro = document.createElement("p");
+    intro.textContent = "الحلول مرتبة حسب الورقة والقسم. راجع ملاحظات الأسئلة التي يظهر فيها نقص أو فراغ زائد في نص التمرين.";
+    heading.append(title, intro);
+    panel.append(heading);
+
+    sections.forEach((sectionData) => {
+      const section = document.createElement("section");
+      section.className = "exercise-solution-section";
+      const sectionTitle = document.createElement("h4");
+      sectionTitle.textContent = sectionData.title;
+      section.append(sectionTitle);
+
+      const list = document.createElement("ol");
+      list.className = "exercise-solution-list";
+      sectionData.items.forEach((item) => {
+        const row = document.createElement("li");
+        row.className = "exercise-solution-item";
+        const question = document.createElement("p");
+        question.className = "exercise-solution-question";
+        question.textContent = item.question;
+        const answer = document.createElement("div");
+        answer.className = "exercise-solution-answer";
+        const answerLabel = document.createElement("span");
+        answerLabel.textContent = "الإجابة";
+        const answerText = document.createElement("strong");
+        answerText.textContent = item.answer;
+        answer.append(answerLabel, answerText);
+        row.append(question, answer);
+
+        if (item.explanation) {
+          const explanation = document.createElement("p");
+          explanation.className = "exercise-solution-explanation";
+          explanation.textContent = item.explanation;
+          row.append(explanation);
+        }
+        if (item.note) {
+          const note = document.createElement("p");
+          note.className = "exercise-solution-note";
+          note.textContent = item.note;
+          row.append(note);
+        }
+        list.append(row);
+      });
+      section.append(list);
+      panel.append(section);
+    });
+    return panel;
+  };
+
   const renderSubject = () => {
     const id = new URLSearchParams(window.location.search).get("id");
     const parentSubject = data.subjects.find((item) => item.sections?.some((section) => section.id === id));
@@ -493,6 +553,29 @@
             unavailable.setAttribute("aria-expanded", String(!unavailableMessage.hidden));
           });
           row.append(actions, unavailableMessage);
+        } else if (Array.isArray(lecture.exerciseSolutions) && lecture.exerciseSolutions.length) {
+          const actions = document.createElement("span");
+          actions.className = "lecture-actions";
+          actions.append(open);
+          const solveButton = document.createElement("button");
+          solveButton.className = "translation-start-button lecture-translation-start-button lecture-solve-exercises-button";
+          solveButton.type = "button";
+          solveButton.setAttribute("aria-label", `عرض حلول تمارين ${lecture.title}`);
+          solveButton.setAttribute("aria-expanded", "false");
+          solveButton.append(makeIcon("exercise"));
+          const solveLabel = document.createElement("span");
+          solveLabel.textContent = "حل التمارين";
+          solveButton.append(solveLabel);
+          actions.append(solveButton);
+
+          const solutionsPanel = createExerciseSolutionsPanel(lecture.exerciseSolutions);
+          solveButton.addEventListener("click", () => {
+            solutionsPanel.hidden = !solutionsPanel.hidden;
+            solveButton.setAttribute("aria-expanded", String(!solutionsPanel.hidden));
+            solveLabel.textContent = solutionsPanel.hidden ? "حل التمارين" : "إخفاء الحلول";
+            if (!solutionsPanel.hidden) solutionsPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          });
+          row.append(actions, solutionsPanel);
         } else {
           row.append(open);
         }
