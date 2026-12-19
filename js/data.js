@@ -482,7 +482,24 @@ window.G1HubData = {
       }
     },
     { id: "arabic-language", name: "اللغة العربية", description: "اللغة والتعبير والمهارات الكتابية", icon: "arabic", color: "#a66f77", lectures: [] },
-    { id: "english-language", name: "اللغة الإنجليزية", description: "اللغة ومفردات التواصل الدراسي", icon: "english", color: "#5d7d9a", lectures: [] }
+    {
+      id: "english-language",
+      name: "اللغة الإنجليزية",
+      description: "اللغة ومفردات التواصل الدراسي",
+      icon: "english",
+      color: "#5d7d9a",
+      lectures: [
+        {
+          number: 1,
+          title: "المحاضرة الأولى",
+          type: "PDF",
+          url: "files/English-Language/English-Language-Lecture-1.pdf",
+          downloadName: "English-Language-Lecture-1.pdf",
+          translationUnavailable: true,
+          translationMessage: "لا توجد ترجمة لهذه المادة."
+        }
+      ]
+    }
   ],
   students: [
     "احمد سالم حسن زغير",

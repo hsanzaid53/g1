@@ -476,14 +476,23 @@
           const unavailable = document.createElement("button");
           unavailable.className = "translation-start-button lecture-translation-start-button";
           unavailable.type = "button";
-          unavailable.disabled = true;
-          unavailable.setAttribute("aria-label", `الترجمة غير متوفرة حاليًا: ${lecture.title}`);
+          unavailable.setAttribute("aria-label", `عرض حالة الترجمة: ${lecture.title}`);
+          unavailable.setAttribute("aria-expanded", "false");
           unavailable.append(makeIcon("file"));
           const unavailableLabel = document.createElement("span");
-          unavailableLabel.textContent = "الترجمة غير متوفرة حالياً";
+          unavailableLabel.textContent = "ترجمة المحاضرة";
           unavailable.append(unavailableLabel);
           actions.append(unavailable);
-          row.append(actions);
+          const unavailableMessage = document.createElement("p");
+          unavailableMessage.className = "translation-unavailable-message";
+          unavailableMessage.textContent = lecture.translationMessage || "لا توجد ترجمة لهذه المادة.";
+          unavailableMessage.setAttribute("aria-live", "polite");
+          unavailableMessage.hidden = true;
+          unavailable.addEventListener("click", () => {
+            unavailableMessage.hidden = !unavailableMessage.hidden;
+            unavailable.setAttribute("aria-expanded", String(!unavailableMessage.hidden));
+          });
+          row.append(actions, unavailableMessage);
         } else {
           row.append(open);
         }
