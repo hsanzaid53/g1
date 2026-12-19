@@ -340,6 +340,23 @@ window.G1HubData = {
                   tutorId: "biochemistry-practical-lecture-1-part-2"
                 }
               ]
+            },
+            {
+              number: 2,
+              title: "المحاضرة الثانية — سحب الدم (Blood Withdrawal)",
+              type: "محاضرة عملية",
+              isNew: true,
+              files: [
+                {
+                  title: "ملف المحاضرة — سحب الدم الوريدي",
+                  pages: 2,
+                  url: "files/Biochemistry/Practical/Biochemistry-Practical-Lecture-2-Blood-Withdrawal.pdf",
+                  downloadName: "Biochemistry-Practical-Lecture-2-Blood-Withdrawal.pdf",
+                  translatedUrl: "files-translated/Biochemistry/Practical/Biochemistry-Practical-Lecture-2-Blood-Withdrawal-Arabic.pdf",
+                  translatedDownloadName: "Biochemistry-Practical-Lecture-2-Blood-Withdrawal-Arabic.pdf",
+                  tutorId: "biochemistry-practical-lecture-2"
+                }
+              ]
             }
           ]
         }
@@ -628,6 +645,13 @@ window.G1HubData = {
       announcementLabel: "اللغة الإنجليزية · المحاضرة الأولى",
       title: "المحاضرة الأولى",
       href: "subject.html?id=english-language#lecture-1"
+    },
+    {
+      course: "الكيمياء الحياتية العملي",
+      lecture: "المحاضرة الثانية",
+      announcementLabel: "الكيمياء الحياتية العملي · المحاضرة الثانية",
+      title: "سحب الدم الوريدي (Blood Withdrawal)",
+      href: "subject.html?id=biochemistry-practical#lecture-2"
     }
   ],
   notes: []
