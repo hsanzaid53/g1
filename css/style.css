@@ -633,3 +633,16 @@ html:has(body.tutor-page) { background: #11191b; }
 @media (max-width: 720px) {
   .lecture-row:not(.lecture-row--files) .lecture-number.lecture-number--label { width: auto; min-width: 30px; padding-inline: 7px; }
 }
+.translation-unavailable-message {
+  grid-column: 2 / -1;
+  margin: 0;
+  padding: 8px 12px;
+  color: #53686c;
+  background: #f0f5f3;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: .78rem;
+}
+@media (max-width: 720px) {
+  .translation-unavailable-message { grid-column: 1 / -1; }
+}
