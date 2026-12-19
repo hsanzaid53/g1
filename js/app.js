@@ -385,7 +385,7 @@
       const details = document.createElement("span");
       details.className = "lecture-details";
       const lectureFiles = Array.isArray(lecture.files) ? lecture.files.filter((file) => file && file.url) : [];
-      if (lectureFiles.length) {
+      if (lectureFiles.length > 1) {
         row.classList.add("lecture-row--files");
         const picker = document.createElement("details");
         picker.className = "lecture-file-picker";
@@ -465,6 +465,9 @@
         row.append(number, details);
         list.append(row);
         return;
+      }
+      if (lectureFiles.length === 1) {
+        lecture = { ...lecture, ...lectureFiles[0], title: lecture.title };
       }
       const titleLine = document.createElement("span");
       titleLine.className = "lecture-title-line";
