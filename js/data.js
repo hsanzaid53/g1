@@ -161,8 +161,7 @@ window.G1HubData = {
           downloadName: "Medical-Terminology-Lecture-4-Digestive-System.pdf",
           translatedUrl: "files-translated/Medical-Terminology/Medical-Terminology-Lecture-4-Digestive-System-Arabic.pdf",
           translatedDownloadName: "Medical-Terminology-Lecture-4-Digestive-System-Arabic.pdf",
-          tutorId: "medical-terminology-lecture-4",
-          isNew: true
+          tutorId: "medical-terminology-lecture-4"
         }
       ]
     },
@@ -496,7 +495,8 @@ window.G1HubData = {
           url: "files/English-Language/English-Language-Lecture-1.pdf",
           downloadName: "English-Language-Lecture-1.pdf",
           translationUnavailable: true,
-          translationMessage: "لا توجد ترجمة لهذه المادة."
+          translationMessage: "لا توجد ترجمة لهذه المادة.",
+          isNew: true
         }
       ]
     }
@@ -564,11 +564,11 @@ window.G1HubData = {
   ],
   latestLectures: [
     {
-      course: "المصطلحات الطبية",
-      lecture: "المحاضرة الرابعة",
-      announcementLabel: "المصطلحات الطبية · الرابعة",
-      title: "الجهاز الهضمي (Digestive System)",
-      href: "subject.html?id=medical-terminology#lecture-4"
+      course: "اللغة الإنجليزية",
+      lecture: "المحاضرة الأولى",
+      announcementLabel: "اللغة الإنجليزية · المحاضرة الأولى",
+      title: "المحاضرة الأولى",
+      href: "subject.html?id=english-language#lecture-1"
     }
   ],
   notes: []
