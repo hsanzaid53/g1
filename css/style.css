@@ -637,12 +637,48 @@ html:has(body.tutor-page) { background: #11191b; }
   grid-column: 2 / -1;
   margin: 0;
   padding: 8px 12px;
-  color: #53686c;
-  background: #f0f5f3;
+  color: #c4d2d0;
+  background: #1b2527;
   border: 1px solid var(--line);
   border-radius: 10px;
   font-size: .78rem;
 }
 @media (max-width: 720px) {
   .translation-unavailable-message { grid-column: 1 / -1; }
+}
+.lecture-exercise-panel {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  margin-top: 2px;
+  padding: 14px;
+  background: #172122;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+.exercise-solutions-heading h3 { margin: 0; color: var(--ink); font-size: 1rem; }
+.exercise-solutions-heading p { margin: 3px 0 0; color: var(--muted); font-size: .76rem; }
+.exercise-solution-section {
+  min-width: 0;
+  padding: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.exercise-solution-section h4 { margin: 0 0 9px; color: var(--soft); font-size: .84rem; }
+.exercise-solution-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.exercise-solution-item { min-width: 0; padding: 10px; background: #202b2d; border: 1px solid #354244; border-radius: 10px; }
+.exercise-solution-question { margin: 0 0 7px; color: #e3ecea; direction: ltr; text-align: left; unicode-bidi: plaintext; font-size: .79rem; font-weight: 650; line-height: 1.55; }
+.exercise-solution-answer { display: flex; align-items: flex-start; gap: 8px; }
+.exercise-solution-answer>span { flex: 0 0 auto; color: #91daca; font-size: .72rem; font-weight: 750; }
+.exercise-solution-answer>strong { min-width: 0; color: #def1ed; direction: ltr; text-align: left; unicode-bidi: plaintext; white-space: pre-line; font-size: .82rem; line-height: 1.55; }
+.exercise-solution-explanation,.exercise-solution-note { margin: 6px 0 0; color: var(--muted); font-size: .74rem; line-height: 1.55; }
+.exercise-solution-note { padding: 8px 10px; color: #ead9b5; background: #352f21; border-inline-start: 3px solid #9a7a3d; border-radius: 7px; }
+@media (max-width: 720px) {
+  .lecture-exercise-panel { padding: 10px; }
+  .exercise-solution-section { padding: 9px; }
+  .exercise-solution-item { padding: 9px; }
+  .exercise-solution-answer { display: grid; gap: 1px; }
 }
