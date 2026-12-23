@@ -22,6 +22,7 @@
     instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r=".8" fill="currentColor" stroke="none"/>',
     telegram: '<path d="m21.2 3.4-6.6 17.2-3.5-7.2-7.3-3.5 17.4-6.5Z"/><path d="m11.1 13.4 10.1-10"/>',
     notes: '<path d="M7 3.5h7l4.5 4.5v12.3H7a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z"/><path d="M14 4v4h4M8.5 12h7m-7 3.5h7m-7 3.5h4"/>',
+    homework: '<rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M8.5 3.5v3m7-3v3M5 8.5h14m-10.5 4 1.2 1.2 2.2-2.4m2.1 1.3h2.1m-7.6 4.1h1.7m2.1 0h3.8"/>',
     arrow: '<path d="M5 12h13m-5-5 5 5-5 5"/>',
     download: '<path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/>',
     schedule: '<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M3.5 9.5h17M7.5 13h3m3 0h3m-9 4h3m3 0h3"/>',
@@ -55,7 +56,7 @@
     const students = Array.isArray(data.students) ? data.students : [];
     groupCards.push({ id: "students", name: "طلاب المجموعة الأولى (G1)", description: `${students.length} طالباً وطالبة`, icon: "students", color: "#578174", isStudents: true });
     if (data.schedule) groupCards.push({ ...data.schedule, id: "schedule", isSchedule: true });
-    groupCards.push({ id: "notes", name: "الملاحظات", description: "تنبيهات المجموعة ومواعيدها", icon: "notes", color: "#a07b52", isNotes: true });
+    groupCards.push({ id: "homework", name: "الواجبات", description: "مواد الأسبوع وواجباتها حسب اليوم", icon: "homework", color: "#a48a58", isHomework: true });
     groupCards.push({ id: "ai-tutor", name: "مِداد الدراسي", description: "رفيقك لشرح المحاضرات خطوة بخطوة", icon: "assistant", color: "#587f72", isAssistant: true });
     document.querySelector("#course-count").textContent = String(courses.length).padStart(2, "0");
 
@@ -63,8 +64,8 @@
       if (!target) return;
       items.forEach((course, index) => {
         const card = document.createElement("a");
-        card.className = `course-card${course.isNotes ? " course-card-notes" : ""}${course.isSchedule ? " course-card-schedule" : ""}${course.isStudents ? " course-card-students" : ""}${course.isAssistant ? " course-card-assistant" : ""}`;
-        card.href = course.isAssistant ? "lecture-tutor.html?mode=assistant" : course.isStudents ? "students.html" : course.isNotes ? "notes.html" : course.isSchedule ? "schedule.html" : `subject.html?id=${encodeURIComponent(course.id)}`;
+        card.className = `course-card${course.isNotes ? " course-card-notes" : ""}${course.isSchedule ? " course-card-schedule" : ""}${course.isStudents ? " course-card-students" : ""}${course.isAssistant ? " course-card-assistant" : ""}${course.isHomework ? " course-card-homework" : ""}`;
+        card.href = course.isAssistant ? "lecture-tutor.html?mode=assistant" : course.isStudents ? "students.html" : course.isNotes ? "notes.html" : course.isSchedule ? "schedule.html" : course.isHomework ? "homework.html" : `subject.html?id=${encodeURIComponent(course.id)}`;
         card.style.setProperty("--course-accent", course.color);
         card.setAttribute("aria-label", `افتح ${course.name}`);
 

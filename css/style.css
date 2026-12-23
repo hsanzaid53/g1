@@ -630,6 +630,10 @@ html:has(body.tutor-page) { background: #11191b; }
   .lecture-new-badge { padding: 2px 6px; font-size: .58rem; }
 }
 .lecture-number--label { width: auto; min-width: 41px; padding-inline: 9px; white-space: nowrap; }
+.group-tools-grid .course-card-homework { border-color: #494436; }
+.group-tools-grid .course-card-homework .course-icon { color: #d7c18e; background: #302d24; border-color: #4a4536; }
+.group-tools-grid .course-card-homework .course-copy strong { color: #f0ead8; }
+.group-tools-grid .course-card-homework .course-arrow { color: #cbb47b; }
 @media (max-width: 720px) {
   .lecture-row:not(.lecture-row--files) .lecture-number.lecture-number--label { width: auto; min-width: 30px; padding-inline: 7px; }
 }
