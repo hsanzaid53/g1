@@ -218,23 +218,23 @@ window.G1HubData = {
             },
             {
               number: 3,
-              title: "المحاضرة الثالثة - Introduction to Bacteriology",
+              title: "المحاضرة الثالثة - Bacteriology, Sterilization & Culture Media",
               type: "PDF",
-              url: "files/Microbiology/Microbiology-Theory-Lecture-3-Introduction-to-Bacteriology-and-Structure-of-Bacteria.pdf",
-              downloadName: "Microbiology-Theory-Lecture-3-Introduction-to-Bacteriology-and-Structure-of-Bacteria.pdf",
+              url: "files/Microbiology/Microbiology-Theory-Lecture-3-Bacteriology-Sterilization-Culture-Media-and-Staining.pdf",
+              downloadName: "Microbiology-Theory-Lecture-3-Bacteriology-Sterilization-Culture-Media-and-Staining.pdf",
               tutorId: "microbiology-theory-3",
-              translatedUrl: "files-translated/Microbiology/Microbiology-Theory-Lecture-3-Introduction-to-Bacteriology-and-Structure-of-Bacteria.pdf",
-              translatedDownloadName: "Microbiology-Theory-Lecture-3-Introduction-to-Bacteriology-and-Structure-of-Bacteria-Arabic.pdf"
+              translatedUrl: "files-translated/Microbiology/Microbiology-Theory-Lecture-3-Bacteriology-Sterilization-Culture-Media-and-Staining-Arabic.pdf",
+              translatedDownloadName: "Microbiology-Theory-Lecture-3-Bacteriology-Sterilization-Culture-Media-and-Staining-Arabic.pdf"
             },
             {
               number: 4,
-              title: "المحاضرة الرابعة - Bacterial Growth",
+              title: "المحاضرة الرابعة - Bacterial Growth & Inhibition",
               type: "PDF",
-              url: "files/Microbiology/Microbiology-Theory-Lecture-4-Bacterial-Growth.pdf",
-              downloadName: "Microbiology-Theory-Lecture-4-Bacterial-Growth.pdf",
+              url: "files/Microbiology/Microbiology-Theory-Lecture-4-Bacterial-Growth-and-Growth-Inhibition.pdf",
+              downloadName: "Microbiology-Theory-Lecture-4-Bacterial-Growth-and-Growth-Inhibition.pdf",
               tutorId: "microbiology-theory-4",
-              translatedUrl: "files-translated/Microbiology/Microbiology-Theory-Lecture-4-Bacterial-Growth.pdf",
-              translatedDownloadName: "Microbiology-Theory-Lecture-4-Bacterial-Growth-Arabic.pdf"
+              translatedUrl: "files-translated/Microbiology/Microbiology-Theory-Lecture-4-Bacterial-Growth-and-Growth-Inhibition-Arabic.pdf",
+              translatedDownloadName: "Microbiology-Theory-Lecture-4-Bacterial-Growth-and-Growth-Inhibition-Arabic.pdf"
             },
             {
               number: 5,
