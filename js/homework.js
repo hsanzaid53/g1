@@ -1,43 +1,73 @@
 "use strict";
 
-(() => {
-  const data = window.G1HubData;
+(async () => {
   const dayList = document.querySelector("#homework-day-list");
   const subjectList = document.querySelector("#homework-subject-list");
   const emptyState = document.querySelector("#homework-empty-state");
   const selectedDay = document.querySelector("#homework-selected-day");
-  if (!data?.homeworkDays || !dayList || !subjectList || !emptyState || !selectedDay) return;
+  if (!dayList || !subjectList || !emptyState || !selectedDay) return;
+
   const reportDialog = document.querySelector("#homework-report-dialog");
   const reportOpen = document.querySelector("#homework-report-open");
   const reportClose = document.querySelector("#homework-report-close");
   const reportIframe = document.querySelector("#homework-report-iframe");
-
-  const days = [
-    { key: "sunday", name: "الأحد", short: "أحد" },
-    { key: "monday", name: "الاثنين", short: "اثنين" },
-    { key: "tuesday", name: "الثلاثاء", short: "ثلاثاء" },
-    { key: "wednesday", name: "الأربعاء", short: "أربعاء", locked: true },
-    { key: "thursday", name: "الخميس", short: "خميس" }
-  ];
-  const iraqiToday = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Asia/Baghdad", year: "numeric", month: "numeric", day: "numeric"
-  }).formatToParts(new Date()).reduce((parts, part) => {
-    if (part.type !== "literal") parts[part.type] = Number(part.value);
-    return parts;
-  }, {});
-  const today = new Date(Date.UTC(iraqiToday.year, iraqiToday.month - 1, iraqiToday.day));
-  const daysUntilSunday = (7 - today.getUTCDay()) % 7;
-  const upcomingSunday = new Date(today);
-  upcomingSunday.setUTCDate(today.getUTCDate() + daysUntilSunday);
-  const dateForDay = (offset) => {
-    const date = new Date(upcomingSunday);
-    date.setUTCDate(upcomingSunday.getUTCDate() + offset);
-    return date;
-  };
   const formatDate = (date, options) => new Intl.DateTimeFormat("ar-IQ", { timeZone: "UTC", ...options }).format(date);
   const displayShortDate = (date) => formatDate(date, { day: "numeric", month: "long" });
-  const firstDate = dateForDay(0);
-  const lastDate = dateForDay(4);
+
+  const showLoadError = (message) => {
+    const title = document.querySelector("#homework-detail-title");
+    const explanation = emptyState.querySelector("p:last-child");
+    if (title) title.textContent = "تعذّر تحميل جدول الواجبات";
+    if (explanation) explanation.textContent = message;
+    dayList.replaceChildren();
+  };
+
+  reportOpen?.addEventListener("click", () => {
+    if (reportIframe && !reportIframe.hasAttribute("src")) {
+      reportIframe.src = "https://tally.so/embed/Eq0bKN?alignLeft=1&hideTitle=1&transparentBackground=1";
+    }
+    reportDialog?.showModal();
+  });
+  reportClose?.addEventListener("click", () => reportDialog?.close());
+  reportDialog?.addEventListener("click", (event) => {
+    if (event.target === reportDialog) reportDialog.close();
+  });
+
+  let schedule;
+  try {
+    const response = await fetch("homework.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error(`homework.json returned ${response.status}`);
+    schedule = await response.json();
+  } catch (error) {
+    console.error("Could not load homework.json", error);
+    showLoadError("تأكد من وجود ملف homework.json مع ملفات الموقع ومن رفعه إلى GitHub.");
+    return;
+  }
+
+  const parseIsoDate = (value) => {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
+    if (!match) return null;
+    const [, yearText, monthText, dayText] = match;
+    const year = Number(yearText);
+    const month = Number(monthText);
+    const day = Number(dayText);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
+      ? date
+      : null;
+  };
+
+  const days = Array.isArray(schedule?.days)
+    ? schedule.days.map((day) => ({ ...day, dateValue: parseIsoDate(day.date) }))
+    : [];
+  if (!days.length || days.some((day) => !day.key || !day.name || !day.dateValue)) {
+    showLoadError("راجع ملف homework.json: تأكد من أسماء الأيام والتواريخ بصيغة YYYY-MM-DD.");
+    return;
+  }
+
+  const dates = days.map((day) => day.dateValue).sort((a, b) => a - b);
+  const firstDate = dates[0];
+  const lastDate = dates[dates.length - 1];
   const firstMonth = firstDate.getUTCMonth();
   const lastMonth = lastDate.getUTCMonth();
   const firstYear = firstDate.getUTCFullYear();
@@ -51,6 +81,8 @@
     dateRange = `${formatDate(firstDate, { day: "numeric" })}–${formatDate(lastDate, { day: "numeric", month: "long" })} ${lastYear}`;
   }
   document.querySelector("#homework-week-range").textContent = `${dateRange} · ${firstYear === lastYear ? "الأحد–الخميس" : "الأسبوع الدراسي"}`;
+  const dayCount = document.querySelector(".homework-day-count");
+  if (dayCount) dayCount.textContent = `${new Intl.NumberFormat("ar-IQ").format(days.length)} أيام`;
 
   const createSvg = (path, className = "homework-day-arrow") => {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -67,25 +99,14 @@
     svg.append(shape);
     return svg;
   };
+  const getSubjects = (day) => Array.isArray(day.subjects) ? day.subjects : [];
   const getAssignments = (subject) => Array.isArray(subject.assignments) ? subject.assignments : [];
   const subjectCountLabel = (count) => count === 1 ? "مادة واحدة" : count === 2 ? "مادتان" : `${count} مواد`;
   const assignmentText = (assignment) => typeof assignment === "string" ? assignment : assignment?.text || assignment?.title || "";
-  days.forEach((day, index) => { day.index = index; });
-  reportOpen?.addEventListener("click", () => {
-    if (reportIframe && !reportIframe.hasAttribute("src")) {
-      reportIframe.src = "https://tally.so/embed/Eq0bKN?alignLeft=1&hideTitle=1&transparentBackground=1";
-    }
-    reportDialog?.showModal();
-  });
-  reportClose?.addEventListener("click", () => reportDialog?.close());
-  reportDialog?.addEventListener("click", (event) => {
-    if (event.target === reportDialog) reportDialog.close();
-  });
 
   const renderSubjects = (day) => {
-    const subjects = Array.isArray(data.homeworkDays[day.key]) ? data.homeworkDays[day.key] : [];
     subjectList.replaceChildren();
-    subjects.forEach((subject, index) => {
+    getSubjects(day).forEach((subject, index) => {
       const card = document.createElement("article");
       card.className = "homework-subject-card";
       const number = document.createElement("span");
@@ -125,30 +146,29 @@
 
   const selectDay = (day, button) => {
     dayList.querySelectorAll(".homework-day-button").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-    document.querySelector("#homework-selected-date").textContent = `${day.name} · ${displayShortDate(dateForDay(day.index))}`;
+    document.querySelector("#homework-selected-date").textContent = `${day.name} · ${displayShortDate(day.dateValue)}`;
     document.querySelector("#homework-selected-title").textContent = day.name;
-    const subjects = Array.isArray(data.homeworkDays[day.key]) ? data.homeworkDays[day.key] : [];
-    document.querySelector("#homework-subject-count").textContent = subjectCountLabel(subjects.length);
+    document.querySelector("#homework-subject-count").textContent = subjectCountLabel(getSubjects(day).length);
     renderSubjects(day);
     emptyState.hidden = true;
     selectedDay.hidden = false;
   };
 
-  days.forEach((day, index) => {
-    const subjects = Array.isArray(data.homeworkDays[day.key]) ? data.homeworkDays[day.key] : [];
+  days.forEach((day) => {
+    const subjects = getSubjects(day);
     const button = document.createElement("button");
     button.type = "button";
     button.className = "homework-day-button";
     button.setAttribute("aria-pressed", "false");
     const number = document.createElement("span");
     number.className = "homework-day-number";
-    number.textContent = formatDate(dateForDay(index), { day: "numeric" });
+    number.textContent = formatDate(day.dateValue, { day: "numeric" });
     const copy = document.createElement("span");
     copy.className = "homework-day-copy";
     const name = document.createElement("strong");
     name.textContent = day.name;
     const date = document.createElement("small");
-    date.textContent = displayShortDate(dateForDay(index));
+    date.textContent = displayShortDate(day.dateValue);
     copy.append(name, date);
     const total = document.createElement("span");
     total.className = "homework-day-subject-total";
