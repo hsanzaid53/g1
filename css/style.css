@@ -885,3 +885,19 @@ html:has(body.tutor-page) { background: #111715; }
   .group-tools-section { margin-top: 28px; }
   .course-card:hover, .subject-option-card:hover { transform: none; }
 }
+/* Harmonized card accents: muted sage structure with one warm icon tone */
+.course-icon, .subject-option-icon {
+  color: #d2c08e;
+  background: #29291f;
+  border-color: #45412f;
+}
+.course-arrow, .subject-option-arrow {
+  color: #d2c08e;
+  background: #29291f;
+}
+.course-index, .subject-option-number { color: #a9b596; }
+.course-card:not(.course-card-homework)::before { background: #82937d; }
+.course-card:not(.course-card-homework):hover .course-icon,
+.subject-option-card:hover .subject-option-icon { color: #e0d1a3; background: #303026; border-color: #5a5339; }
+.course-card:not(.course-card-homework):hover .course-arrow,
+.subject-option-card:hover .subject-option-arrow { color: #e0d1a3; background: #343326; }
