@@ -5,29 +5,29 @@
   if (!data || !data.site || !Array.isArray(data.subjects)) return;
 
   const iconPaths = {
-    anatomy: '<circle cx="12" cy="4.2" r="2.1"/><path d="M8.1 9.1c.9-1 2.3-1.6 3.9-1.6s3 .6 3.9 1.6l1.4 4.1-2.7 1.1-.7-1.8v8.1h-3.8v-8.1l-.7 1.8-2.7-1.1 1.4-4.1Z"/><path d="M12 9v7.5m-2.7-4h5.4"/>',
-    care: '<path d="M6 4v5.4a4 4 0 0 0 8 0V4M4.5 4h3m5 0h3m-6.5 9.4v1.1a4.5 4.5 0 0 0 4.5 4.5H16"/><circle cx="18" cy="18" r="2.2"/><path d="M18 15.8v-1.3a3 3 0 0 1 3-3"/>',
-    terminology: '<path d="M5.5 4.5h9l4 4V15M14.5 4.5v4h4M8 11h5m-5 3h3"/><circle cx="15.8" cy="16.2" r="3.2"/><path d="m18.2 18.6 2.3 2.3"/>',
-    microbiology: '<path d="M7 3.5h6v3H7zM10 6.5v4l4 4m-1-8 3 3m-2 2 2-2m-2 2-2 2m4-4 2-2"/><circle cx="14" cy="10" r="1.5"/><path d="M7.5 14.5a6.5 6.5 0 0 0 11.8 3.8M5.5 20.5h14M9 17h7"/>',
-    biochemistry: '<path d="m12 3.5 4.2 2.4v4.8L12 13.1l-4.2-2.4V5.9L12 3.5Zm0 9.6v4.2m-4.2-6.6-3 1.8m11.4-1.8 3 1.8"/><circle cx="12" cy="20" r="2.1"/><circle cx="3.5" cy="13.7" r="2.1"/><circle cx="20.5" cy="13.7" r="2.1"/><path d="m9 6.8 3 1.8 3-1.8"/>',
-    fundamentals: '<path d="M7 4.5h10a2 2 0 0 1 2 2v14H5v-14a2 2 0 0 1 2-2Z"/><path d="M9 3h6v3H9zM8.5 12h2l1.2-2.2 1.6 4 1-1.8h1.2M8.5 17h7"/>',
-    nursingPractical: '<rect x="3.5" y="6.5" width="17" height="13" rx="2"/><path d="M9 6.5V4.8h6v1.7M12 9.5v7m-3.5-3.5h7"/>',
-    microbiologyPractical: '<path d="M5 4h4m-3 0v8l-1.6 5.2A2.1 2.1 0 0 0 6.4 20h3.2a2.1 2.1 0 0 0 2-2.8L10 12V4m5 0h4m-3 0v8l-1.6 5.2a2.1 2.1 0 0 0 2 2.8h3.2a2.1 2.1 0 0 0 2-2.8L20 12V4M5 9h6m4 0h6M3 21h18"/>',
-    biochemistryLab: '<path d="M9 3.5h6m-5 0v6.2l-5.1 8.2A2 2 0 0 0 6.6 21h10.8a2 2 0 0 0 1.7-3.1L14 9.7V3.5m-7.3 11h10.6"/><circle cx="10" cy="17.5" r=".7"/><circle cx="15" cy="17" r=".7"/>',
-    rights: '<path d="M12 4v15m-7-12h14M8 7l-4 7h8L8 7Zm8 0-4 7h8l-4-7ZM8 19h8m-10 2h12"/><circle cx="12" cy="4" r="1.5"/>',
-    arabic: '<path d="m14.8 4.2 5 5-9.3 9.3-5.5 1.2 1.2-5.5 8.6-8.6Z"/><path d="m13.3 5.7 5 5M4 13c2-1.2 3.4-.8 4.7.2 1.4 1 2.7 1.3 4.3.4M4 17c1.2-.7 2.3-.8 3.3-.4"/>',
-    english: '<path d="M4 4.5h16v12H11l-4 3.5v-3.5H4v-12Z"/><path d="m8 13 2.5-6 2.5 6m-4.2-1.7h3.4m2.8-1.1h2.2m-2.2 2.2h2.2"/>',
-    exercise: '<path d="M4.5 5.5h2v2h-2zM9.5 6.5h10M4.5 11h2v2h-2zM9.5 12h10M4.5 16.5h2v2h-2zM9.5 17.5h10"/>',
-    students: '<circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.8m1.2 2.2a5 5 0 0 1 3.3 4.7"/>',
+    anatomy: '<circle cx="12" cy="3.8" r="1.9"/><path d="M8.1 8.3c1-1 2.3-1.5 3.9-1.5s2.9.5 3.9 1.5l1.2 3.3-2.2 1-.8-1.4v3.2l2.1 2.1-.8 1.2-2.4-1.4-.4 4.2h-1.2l-.4-4.2-2.4 1.4-.8-1.2 2.1-2.1v-3.2l-.8 1.4-2.2-1 1.2-3.3Z"/><path d="M9.2 9.5h5.6M10 11.3h4m-3.4 2.3h2.8"/>',
+    care: '<path d="M6.5 4.2v5.3a4.1 4.1 0 0 0 8.2 0V4.2M4.6 4.2h3.8m4.4 0h3.8M10.6 13.6v1.2a4.7 4.7 0 0 0 4.7 4.7h.4"/><circle cx="18.1" cy="19.4" r="2.2"/><path d="M18.1 17.2v-2.8a2.8 2.8 0 0 1 2.8-2.8"/>',
+    terminology: '<path d="M4.5 5.2c2.8-.9 5.1-.5 7.5 1.1v13c-2.4-1.6-4.7-2-7.5-1.1v-13Zm15 0c-2.8-.9-5.1-.5-7.5 1.1v13c2.4-1.6 4.7-2 7.5-1.1v-13Z"/><path d="M7 9h2.4m-2.4 3h2.4m5.2-3H17m-2.4 3H17"/>',
+    microbiology: '<path d="M8.2 3.8h4.1v2.5H8.2zM10.2 6.3v4.1l3.2 3.2m-1-7.3 3.5 3.5m-1.4 1.4 2.1-2.1m-2.1 2.1-2.1 2.1m3.5-3.5 2.1-2.1"/><path d="M6.4 15.2a6.3 6.3 0 0 0 11.9 2.9M4.8 20.3h14.4M8.4 17.4h7.2"/>',
+    biochemistry: '<path d="m12 3.4 4.1 2.4v4.7L12 12.9l-4.1-2.4V5.8L12 3.4Zm0 9.5v4.4m-4.1-6.8-3.2 1.8m11.4-1.8 3.2 1.8"/><circle cx="12" cy="20" r="1.8"/><circle cx="3.8" cy="13.2" r="1.8"/><circle cx="20.2" cy="13.2" r="1.8"/><path d="m9.3 6.8 2.7 1.6 2.7-1.6"/>',
+    fundamentals: '<path d="M7 4h10.2a2 2 0 0 1 2 2v14H5V6a2 2 0 0 1 2-2Z"/><path d="M9 3h6v3H9zM8.2 12h2l1.2-2.4 1.5 4.8 1.2-2.2h1.7M8.5 17h7"/>',
+    nursingPractical: '<path d="M4.2 8.2h15.6v10.5H4.2zM9 8.2V5.8h6v2.4"/><path d="M12 10.5v5.9m-3-3h6"/>',
+    microbiologyPractical: '<path d="M5.2 5.2h13.6l1.4 12.9a2.2 2.2 0 0 1-2.2 2.4H6a2.2 2.2 0 0 1-2.2-2.4L5.2 5.2Z"/><path d="M4.8 9.2h14.4M7.2 13.2h.01m3.5 2h.01m3.7-2h.01m2.2 3h.01"/><path d="M8 5.2V3.8h8v1.4"/>',
+    biochemistryLab: '<path d="M9 3.4h6m-5 0v6.2l-5.1 8.1A2.1 2.1 0 0 0 6.7 21h10.6a2.1 2.1 0 0 0 1.8-3.3L14 9.6V3.4"/><path d="M7.4 14.2h9.2m-7.1 3.1.01.01m4.9-.4.01.01"/>',
+    rights: '<path d="M12 4v15M5 7h14M8 7l-4 7h8L8 7Zm8 0-4 7h8l-4-7ZM8 19h8m-10 2h12"/><circle cx="12" cy="4" r="1.4"/>',
+    arabic: '<path d="m14.6 4.1 5.3 5.3-9.4 9.4-5.8 1.3L6 14.3l8.6-8.6Z"/><path d="m13.1 5.6 5.3 5.3M4 12.8c2.1-1.2 3.7-.8 5.1.2 1.5 1.1 2.8 1.2 4.3.4M4 17.1c1.5-.8 2.7-.8 3.8-.3"/>',
+    english: '<path d="M4 5.2h16v11.3H11l-4.2 3v-3H4V5.2Z"/><path d="m7.8 13 2.1-5.4L12 13m-3.5-1.5h2.8m3.1-1.3h2.1m-2.1 2.5h2.1"/>',
+    exercise: '<path d="M5 5.2h2.6v2.6H5zM10 6.5h9m-14 3.9h2.6V13H5zm5 1.3h9m-14 3.9h2.6v2.6H5zm5 1.3h9"/>',
+    students: '<circle cx="9" cy="8" r="2.8"/><path d="M3.8 19.5a5.2 5.2 0 0 1 10.4 0m2.4-13.1a2.8 2.8 0 0 1 0 5.4m.8 2.1a4.7 4.7 0 0 1 3 4.4"/>',
     instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r=".8" fill="currentColor" stroke="none"/>',
     telegram: '<path d="m21.2 3.4-6.6 17.2-3.5-7.2-7.3-3.5 17.4-6.5Z"/><path d="m11.1 13.4 10.1-10"/>',
     notes: '<path d="M7 3.5h7l4.5 4.5v12.3H7a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z"/><path d="M14 4v4h4M8.5 12h7m-7 3.5h7m-7 3.5h4"/>',
-    homework: '<rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M8.5 3.5v3m7-3v3M5 8.5h14m-10.5 4 1.2 1.2 2.2-2.4m2.1 1.3h2.1m-7.6 4.1h1.7m2.1 0h3.8"/>',
+    homework: '<path d="M6 4.5h12v16H6zM9 3.5v3m6-3v3M6 8.5h12"/><path d="m8.7 12.2 1.2 1.2 2.1-2.3m1.8 1.3h2m-7.1 4.1h5.1"/>',
     arrow: '<path d="M5 12h13m-5-5 5 5-5 5"/>',
     download: '<path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/>',
     schedule: '<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M3.5 9.5h17M7.5 13h3m3 0h3m-9 4h3m3 0h3"/>',
     file: '<path d="M7 3.5h7l4.5 4.5v12H7a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z"/><path d="M14 4v4h4M8.5 13h7m-7 3.5h7"/>',
-    assistant: '<path d="M12 3.4a7.1 7.1 0 0 0-6.7 9.5 5.5 5.5 0 0 0 5.2 7.3H12m0-16.8a7.1 7.1 0 0 1 6.7 9.5 5.5 5.5 0 0 1-5.2 7.3H12m0-16.8v16.8m-3.8-13 2.3 1.6-2 2.4 2.5 1.6m5.6-5.6-2.3 1.6 2 2.4-2.5 1.6"/><circle cx="8.5" cy="8" r=".65"/><circle cx="15.5" cy="8" r=".65"/>',
+    assistant: '<path d="M12 3.5a7.4 7.4 0 0 0-7.2 9.1A5.8 5.8 0 0 0 10.5 20H12m0-16.5a7.4 7.4 0 0 1 7.2 9.1 5.8 5.8 0 0 1-5.7 7.4H12m0-16v16"/><path d="m8.2 8.2 2.2 1.6-2 2.2 2.4 1.6m5-5.4-2.2 1.6 2 2.2-2.4 1.6"/>',
   };
 
   const makeIcon = (name, className = "") => {
@@ -66,7 +66,7 @@
         const card = document.createElement("a");
         card.className = `course-card${course.isNotes ? " course-card-notes" : ""}${course.isSchedule ? " course-card-schedule" : ""}${course.isStudents ? " course-card-students" : ""}${course.isAssistant ? " course-card-assistant" : ""}${course.isHomework ? " course-card-homework" : ""}`;
         card.href = course.isAssistant ? "lecture-tutor.html?mode=assistant" : course.isStudents ? "students.html" : course.isNotes ? "notes.html" : course.isSchedule ? "schedule.html" : course.isHomework ? "homework.html" : `subject.html?id=${encodeURIComponent(course.id)}`;
-        card.style.setProperty("--course-accent", course.color);
+        card.style.setProperty("--course-accent", course.isHomework ? "#c7ae78" : "#82937d");
         card.setAttribute("aria-label", `افتح ${course.name}`);
 
         const indexLabel = document.createElement("span");
@@ -595,7 +595,7 @@
       const card = document.createElement("a");
       card.className = "subject-option-card";
       card.href = `subject.html?id=${encodeURIComponent(section.id)}`;
-      card.style.setProperty("--course-accent", section.color || "#638e67");
+      card.style.setProperty("--course-accent", "#82937d");
       card.setAttribute("aria-label", `افتح ${section.name}`);
       const number = document.createElement("span");
       number.className = "subject-option-number";
