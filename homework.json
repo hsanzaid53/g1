@@ -41,7 +41,7 @@
       "key": "monday",
       "name": "الاثنين",
       "date": "2026-12-28",
-      "locked": true,
+      "locked": false,
       "subjects": [
         {
           "name": "الأحياء المجهرية العملي",
@@ -98,7 +98,7 @@
       "key": "thursday",
       "name": "الخميس",
       "date": "2026-12-31",
-      "locked": true,
+      "locked": false,
       "subjects": [
         { "name": "اللغة العربية", "assignments": [] },
         {
