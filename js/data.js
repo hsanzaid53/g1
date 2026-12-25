@@ -82,6 +82,15 @@ window.G1HubData = {
               translatedUrl: "files-translated/Medical-Surgical-Nursing/Medical-Surgical-Practical-Lecture-3-Glasgow-Coma-Scale-and-Oxygen-Therapy.pdf",
               translatedDownloadName: "Medical-Surgical-Practical-Lecture-3-Glasgow-Coma-Scale-and-Oxygen-Therapy-Arabic.pdf",
               tutorId: "medical-surgical-practical-3"
+            },
+            {
+              number: 4,
+              title: "المحاضرة الرابعة - Airway Management",
+              type: "PDF",
+              url: "files/Medical-Surgical-Nursing/Medical-Surgical-Practical-Lecture-4-Airway-Management.pdf",
+              downloadName: "Medical-Surgical-Practical-Lecture-4-Airway-Management.pdf",
+              translationUnavailable: true,
+              translationMessage: "لا توجد ترجمة لهذه المحاضرة حالياً."
             }
           ]
         },
@@ -640,18 +649,11 @@ window.G1HubData = {
   ],
   latestLectures: [
     {
-      course: "اللغة الإنجليزية",
-      lecture: "المحاضرة الأولى",
-      announcementLabel: "اللغة الإنجليزية · المحاضرة الأولى",
-      title: "المحاضرة الأولى",
-      href: "subject.html?id=english-language#lecture-1"
-    },
-    {
-      course: "الكيمياء الحياتية العملي",
-      lecture: "المحاضرة الثانية",
-      announcementLabel: "الكيمياء الحياتية العملي · المحاضرة الثانية",
-      title: "سحب الدم الوريدي (Blood Withdrawal)",
-      href: "subject.html?id=biochemistry-practical#lecture-2"
+      course: "التمريض الباطني الجراحي العملي",
+      lecture: "المحاضرة الرابعة",
+      announcementLabel: "التمريض الباطني الجراحي العملي · المحاضرة الرابعة",
+      title: "Airway Management",
+      href: "subject.html?id=medical-surgical-practical#lecture-4"
     }
   ],
   notes: []
