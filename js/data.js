@@ -89,8 +89,9 @@ window.G1HubData = {
               type: "PDF",
               url: "files/Medical-Surgical-Nursing/Medical-Surgical-Practical-Lecture-4-Airway-Management.pdf",
               downloadName: "Medical-Surgical-Practical-Lecture-4-Airway-Management.pdf",
-              translationUnavailable: true,
-              translationMessage: "لا توجد ترجمة لهذه المحاضرة حالياً."
+              translatedUrl: "files-translated/Medical-Surgical-Nursing/Medical-Surgical-Practical-Lecture-4-Airway-Management-Arabic.pdf",
+              translatedDownloadName: "Medical-Surgical-Practical-Lecture-4-Airway-Management-Arabic.pdf",
+              tutorId: "medical-surgical-practical-4"
             }
           ]
         },
