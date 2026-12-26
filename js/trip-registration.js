@@ -4,12 +4,13 @@
   const endpoint = "https://small-fog-eb4a.hasanzaid1.workers.dev/register";
   const form = document.getElementById("trip-registration-form");
   const nameInput = document.getElementById("trip-full-name");
+  const groupInput = document.getElementById("trip-group");
   const websiteInput = document.getElementById("trip-website");
   const status = document.getElementById("trip-form-status");
   const submitButton = form?.querySelector('button[type="submit"]');
   const submitLabel = submitButton?.querySelector("span");
 
-  if (!form || !nameInput || !status || !submitButton || !submitLabel) return;
+  if (!form || !nameInput || !groupInput || !status || !submitButton || !submitLabel) return;
 
   const showStatus = (message, isError = false) => {
     status.textContent = message;
@@ -19,6 +20,12 @@
 
   nameInput.addEventListener("input", () => {
     nameInput.removeAttribute("aria-invalid");
+    status.hidden = true;
+    status.classList.remove("is-error");
+  });
+
+  groupInput.addEventListener("change", () => {
+    groupInput.removeAttribute("aria-invalid");
     status.hidden = true;
     status.classList.remove("is-error");
   });
@@ -36,6 +43,14 @@
       return;
     }
 
+    const selectedGroup = groupInput.value;
+    if (!["G1", "G2", "G3", "G4", "G5", "G6"].includes(selectedGroup)) {
+      groupInput.setAttribute("aria-invalid", "true");
+      showStatus("اختَر مجموعتك من القائمة حتى نكمل التسجيل.", true);
+      groupInput.focus();
+      return;
+    }
+
     submitButton.disabled = true;
     submitLabel.textContent = "جارٍ إرسال التسجيل...";
     status.hidden = true;
@@ -46,7 +61,7 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: fullName,
-          group: "G1",
+          group: selectedGroup,
           website: websiteInput?.value || ""
         })
       });
@@ -59,7 +74,9 @@
 
       showStatus("تم إرسال تسجيلك بنجاح.");
       nameInput.value = "";
+      groupInput.value = "";
       nameInput.removeAttribute("aria-invalid");
+      groupInput.removeAttribute("aria-invalid");
     } catch {
       showStatus("ما وصل التسجيل. تأكد من الاتصال وحاول مرة ثانية.", true);
     } finally {
