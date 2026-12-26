@@ -1,0 +1,174 @@
+.trip-registration-page {
+  --trip-accent: #c7ae78;
+  --trip-ink: #e8eee9;
+  --trip-muted: #aab7ae;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  color: var(--trip-ink);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(199, 174, 120, .09), transparent 34rem),
+    #101713;
+}
+
+.trip-registration-main {
+  width: min(100%, 520px);
+  margin: auto;
+}
+
+.trip-registration-card {
+  padding: clamp(23px, 6vw, 38px);
+  background: linear-gradient(145deg, #19221d, #171f1c 68%, #1b211b);
+  border: 1px solid #344039;
+  border-radius: 25px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .28);
+}
+
+.trip-registration-mark {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  color: #e0d2a8;
+  background: #2b2a21;
+  border: 1px solid #514b36;
+  border-radius: 17px;
+}
+
+.trip-registration-mark svg { width: 31px; height: 31px; stroke-width: 1.55; }
+
+.trip-registration-eyebrow {
+  margin: 0 0 6px;
+  color: var(--trip-accent);
+  font-size: .74rem;
+  font-weight: 730;
+  letter-spacing: .015em;
+}
+
+.trip-registration-card h1 {
+  margin: 0;
+  color: #f1f1e9;
+  font-size: clamp(1.45rem, 5vw, 1.9rem);
+  font-weight: 760;
+  line-height: 1.45;
+}
+
+.trip-registration-intro {
+  margin: 7px 0 25px;
+  color: #aebbb3;
+  font-size: .88rem;
+  line-height: 1.8;
+}
+
+.trip-registration-form { display: grid; }
+
+.trip-field-label {
+  margin-bottom: 7px;
+  color: #e0e7e1;
+  font-size: .8rem;
+  font-weight: 720;
+}
+
+.trip-field-input {
+  width: 100%;
+  min-height: 49px;
+  padding: 11px 13px;
+  color: #f0f2ed;
+  background: #111815;
+  border: 1px solid #3a4940;
+  border-radius: 12px;
+  font: inherit;
+  font-size: .86rem;
+  outline: none;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.trip-field-input::placeholder { color: #75837a; }
+.trip-field-input:focus { border-color: #9b8d62; box-shadow: 0 0 0 3px rgba(199, 174, 120, .12); }
+.trip-field-input[aria-invalid="true"] { border-color: #c16c5d; box-shadow: 0 0 0 3px rgba(193, 108, 93, .1); }
+.trip-field-hint { margin-top: 6px; color: #87958c; font-size: .69rem; }
+.trip-group-label { margin-top: 20px; }
+
+.trip-group-field { position: relative; }
+.trip-field-readonly {
+  padding-inline-end: 43px;
+  color: #e5d9b7;
+  background: #24251e;
+  border-color: #494633;
+  font-weight: 760;
+  letter-spacing: .04em;
+  cursor: default;
+}
+.trip-field-readonly:focus { border-color: #494633; box-shadow: none; }
+.trip-lock-mark {
+  position: absolute;
+  inset-inline-end: 13px;
+  top: 50%;
+  color: #b9aa79;
+  transform: translateY(-50%);
+}
+.trip-lock-mark svg { width: 17px; height: 17px; }
+
+.trip-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.trip-submit-button {
+  width: 100%;
+  min-height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 24px;
+  padding: 11px 16px;
+  color: #1b2018;
+  background: linear-gradient(120deg, #d4c18d, #bca46c);
+  border: 1px solid #d0bc87;
+  border-radius: 13px;
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 780;
+  cursor: pointer;
+  transition: filter .16s ease, transform .16s ease, box-shadow .16s ease;
+}
+.trip-submit-button:hover { filter: brightness(1.05); transform: translateY(-1px); box-shadow: 0 9px 24px rgba(0, 0, 0, .2); }
+.trip-submit-button:active { transform: translateY(0); }
+.trip-submit-button svg { width: 18px; height: 18px; transform: rotate(180deg); }
+
+.trip-registration-note,
+.trip-form-status {
+  margin: 11px 0 0;
+  color: #85938a;
+  font-size: .68rem;
+  line-height: 1.75;
+  text-align: center;
+}
+.trip-form-status { padding: 10px 12px; color: #ded5b7; background: #28271f; border: 1px solid #494532; border-radius: 11px; }
+.trip-form-status.is-error { color: #f0c1b7; background: #30211f; border-color: #62413c; }
+
+.trip-registration-footer {
+  margin: 18px 0 0;
+  color: #839087;
+  font-size: .68rem;
+  text-align: center;
+}
+.trip-registration-footer span { padding-inline: 4px; color: #ab9b6d; }
+
+@media (max-width: 420px) {
+  .trip-registration-page { padding: 16px 13px; }
+  .trip-registration-card { border-radius: 21px; }
+  .trip-registration-mark { width: 48px; height: 48px; margin-bottom: 16px; border-radius: 15px; }
+  .trip-registration-intro { margin-bottom: 21px; font-size: .82rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trip-field-input, .trip-submit-button { transition: none; }
+}
