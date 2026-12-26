@@ -297,24 +297,23 @@ window.G1HubData = {
           lectures: [
             {
               number: 1,
-              numberLabel: "مقدمة",
               anchorId: "lecture-introduction",
-              title: "مقدمة في الكربوهيدرات",
+              title: "المحاضرة الأولى — مقدمة في الكربوهيدرات",
               type: "PDF",
-              url: "files/Biochemistry/Biochemistry-Introduction-Carbohydrates.pdf",
-              downloadName: "Biochemistry-Introduction-Carbohydrates.pdf",
-              translatedUrl: "files-translated/Biochemistry/Biochemistry-Introduction-Carbohydrates-Arabic.pdf",
-              translatedDownloadName: "Biochemistry-Introduction-Carbohydrates-Arabic.pdf",
+              url: "files/Biochemistry/Biochemistry-Lecture-1-Introduction-Carbohydrates.pdf",
+              downloadName: "Biochemistry-Lecture-1-Introduction-Carbohydrates.pdf",
+              translatedUrl: "files-translated/Biochemistry/Biochemistry-Lecture-1-Introduction-Carbohydrates-Arabic.pdf",
+              translatedDownloadName: "Biochemistry-Lecture-1-Introduction-Carbohydrates-Arabic.pdf",
               tutorId: "biochemistry-theory-lecture-1"
             },
             {
-              number: 1,
-              title: "المحاضرة الأولى - Enzymes",
+              number: 2,
+              title: "المحاضرة الثانية — Enzymes",
               type: "PDF",
-              url: "files/Biochemistry/Biochemistry-Lecture-1-Enzymes.pdf",
-              downloadName: "Biochemistry-Lecture-1-Enzymes.pdf",
-              translatedUrl: "files-translated/Biochemistry/Biochemistry-Lecture-1-Enzymes-Arabic.pdf",
-              translatedDownloadName: "Biochemistry-Lecture-1-Enzymes-Arabic.pdf",
+              url: "files/Biochemistry/Biochemistry-Lecture-2-Enzymes.pdf",
+              downloadName: "Biochemistry-Lecture-2-Enzymes.pdf",
+              translatedUrl: "files-translated/Biochemistry/Biochemistry-Lecture-2-Enzymes-Arabic.pdf",
+              translatedDownloadName: "Biochemistry-Lecture-2-Enzymes-Arabic.pdf",
               tutorId: "biochemistry-theory-lecture-2"
             },
             {
