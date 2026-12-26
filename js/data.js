@@ -315,7 +315,18 @@ window.G1HubData = {
               downloadName: "Biochemistry-Lecture-1-Enzymes.pdf",
               translatedUrl: "files-translated/Biochemistry/Biochemistry-Lecture-1-Enzymes-Arabic.pdf",
               translatedDownloadName: "Biochemistry-Lecture-1-Enzymes-Arabic.pdf",
-              tutorId: "biochemistry-theory-lecture-2",
+              tutorId: "biochemistry-theory-lecture-2"
+            },
+            {
+              number: 3,
+              title: "المحاضرة الثالثة — Electrolytes",
+              type: "PDF",
+              url: "files/Biochemistry/Biochemistry-Lecture-3-Electrolytes.pdf",
+              downloadName: "Biochemistry-Lecture-3-Electrolytes.pdf",
+              translatedUrl: "files-translated/Biochemistry/Biochemistry-Lecture-3-Electrolytes-Arabic.pdf",
+              translatedDownloadName: "Biochemistry-Lecture-3-Electrolytes-Arabic.pdf",
+              tutorId: "biochemistry-theory-lecture-3",
+              isNew: true
             }
           ]
         },
@@ -355,7 +366,6 @@ window.G1HubData = {
               number: 2,
               title: "المحاضرة الثانية — سحب الدم (Blood Withdrawal)",
               type: "محاضرة عملية",
-              isNew: true,
               files: [
                 {
                   title: "ملف المحاضرة — سحب الدم الوريدي",
@@ -582,7 +592,6 @@ window.G1HubData = {
               ]
             }
           ],
-          isNew: true
         }
       ]
     }
@@ -650,11 +659,11 @@ window.G1HubData = {
   ],
   latestLectures: [
     {
-      course: "التمريض الباطني الجراحي العملي",
-      lecture: "المحاضرة الرابعة",
-      announcementLabel: "التمريض الباطني الجراحي العملي · المحاضرة الرابعة",
-      title: "Airway Management",
-      href: "subject.html?id=medical-surgical-practical#lecture-4"
+      course: "الكيمياء الحياتية نظري",
+      lecture: "المحاضرة الثالثة",
+      announcementLabel: "الكيمياء الحياتية نظري · المحاضرة الثالثة",
+      title: "Electrolytes",
+      href: "subject.html?id=biochemistry-theory"
     }
   ],
   notes: []
