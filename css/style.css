@@ -637,7 +637,8 @@ html:has(body.tutor-page) { background: #11191b; }
 @media (max-width: 720px) {
   .lecture-row:not(.lecture-row--files) .lecture-number.lecture-number--label { width: auto; min-width: 30px; padding-inline: 7px; }
 }
-.translation-unavailable-message {
+.translation-unavailable-message,
+.exercise-solutions-unavailable-message {
   grid-column: 2 / -1;
   margin: 0;
   padding: 8px 12px;
@@ -648,7 +649,8 @@ html:has(body.tutor-page) { background: #11191b; }
   font-size: .78rem;
 }
 @media (max-width: 720px) {
-  .translation-unavailable-message { grid-column: 1 / -1; }
+  .translation-unavailable-message,
+  .exercise-solutions-unavailable-message { grid-column: 1 / -1; }
 }
 .lecture-exercise-panel {
   grid-column: 1 / -1;
@@ -856,7 +858,8 @@ body {
 .lecture-tutor-button { color: #dfd4b8; background: #302b22; border-color: #524936; }
 .lecture-tutor-button:hover { background: #3a3326; border-color: #695b3a; }
 .lecture-new-badge { color: #d4e5cf; background: #26362b; border-color: #405743; }
-.translation-unavailable-message { color: #c4cec7; background: #1b2521; border-color: #34413a; }
+.translation-unavailable-message,
+.exercise-solutions-unavailable-message { color: #c4cec7; background: #1b2521; border-color: #34413a; }
 .lecture-exercise-panel { background: #17211d; border-color: #34413a; }
 .exercise-solution-section { background: #1b2521; border-color: #34413a; }
 .exercise-solution-item { background: #202a24; border-color: #37443b; }
