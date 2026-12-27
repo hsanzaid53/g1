@@ -9,7 +9,7 @@
       "key": "sunday",
       "name": "الأحد",
       "date": "2026-12-27",
-      "locked": false,
+      "locked": true,
       "subjects": [
         {
           "name": "المصطلحات الطبية",
