@@ -578,6 +578,31 @@
             if (!solutionsPanel.hidden) solutionsPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
           });
           row.append(actions, solutionsPanel);
+        } else if (lecture.exerciseSolutionsUnavailable) {
+          const actions = document.createElement("span");
+          actions.className = "lecture-actions";
+          actions.append(open);
+          const unavailableButton = document.createElement("button");
+          unavailableButton.className = "translation-start-button lecture-translation-start-button lecture-solve-exercises-button";
+          unavailableButton.type = "button";
+          unavailableButton.setAttribute("aria-label", `عرض حالة حل تمارين ${lecture.title}`);
+          unavailableButton.setAttribute("aria-expanded", "false");
+          unavailableButton.append(makeIcon("exercise"));
+          const unavailableLabel = document.createElement("span");
+          unavailableLabel.textContent = "حل التمارين";
+          unavailableButton.append(unavailableLabel);
+          actions.append(unavailableButton);
+          const unavailableMessage = document.createElement("p");
+          unavailableMessage.className = "exercise-solutions-unavailable-message";
+          unavailableMessage.textContent = lecture.exerciseSolutionsMessage || "حل التمارين غير متوفر حالياً.";
+          unavailableMessage.setAttribute("aria-live", "polite");
+          unavailableMessage.hidden = true;
+          unavailableButton.addEventListener("click", () => {
+            unavailableMessage.hidden = !unavailableMessage.hidden;
+            unavailableButton.setAttribute("aria-expanded", String(!unavailableMessage.hidden));
+            unavailableLabel.textContent = unavailableMessage.hidden ? "حل التمارين" : "إخفاء الرسالة";
+          });
+          row.append(actions, unavailableMessage);
         } else {
           row.append(open);
         }

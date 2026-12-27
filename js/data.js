@@ -325,7 +325,6 @@ window.G1HubData = {
               translatedUrl: "files-translated/Biochemistry/Biochemistry-Lecture-3-Electrolytes-Arabic.pdf",
               translatedDownloadName: "Biochemistry-Lecture-3-Electrolytes-Arabic.pdf",
               tutorId: "biochemistry-theory-lecture-3",
-              isNew: true
             }
           ]
         },
@@ -591,6 +590,16 @@ window.G1HubData = {
               ]
             }
           ],
+        },
+        {
+          number: 2,
+          title: "المحاضرة الثانية — Present Continuous, Has/Have, Disease Prevention and Healthy Living",
+          type: "PDF",
+          url: "files/English-Language/English-Language-Lecture-2.pdf",
+          downloadName: "English-Language-Lecture-2.pdf",
+          exerciseSolutionsUnavailable: true,
+          exerciseSolutionsMessage: "حل التمارين غير متوفر حالياً.",
+          isNew: true
         }
       ]
     }
@@ -658,11 +667,11 @@ window.G1HubData = {
   ],
   latestLectures: [
     {
-      course: "الكيمياء الحياتية نظري",
-      lecture: "المحاضرة الثالثة",
-      announcementLabel: "الكيمياء الحياتية نظري · المحاضرة الثالثة",
-      title: "Electrolytes",
-      href: "subject.html?id=biochemistry-theory"
+      course: "اللغة الإنجليزية",
+      lecture: "المحاضرة الثانية",
+      announcementLabel: "اللغة الإنجليزية · المحاضرة الثانية",
+      title: "Present Continuous · Has/Have · Disease Prevention and Healthy Living",
+      href: "subject.html?id=english-language"
     }
   ],
   notes: []
