@@ -27,7 +27,6 @@
     download: '<path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/>',
     schedule: '<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M3.5 9.5h17M7.5 13h3m3 0h3m-9 4h3m3 0h3"/>',
     file: '<path d="M7 3.5h7l4.5 4.5v12H7a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z"/><path d="M14 4v4h4M8.5 13h7m-7 3.5h7"/>',
-    assistant: '<path d="M12 3.5a7.4 7.4 0 0 0-7.2 9.1A5.8 5.8 0 0 0 10.5 20H12m0-16.5a7.4 7.4 0 0 1 7.2 9.1 5.8 5.8 0 0 1-5.7 7.4H12m0-16v16"/><path d="m8.2 8.2 2.2 1.6-2 2.2 2.4 1.6m5-5.4-2.2 1.6 2 2.2-2.4 1.6"/>',
   };
 
   const makeIcon = (name, className = "") => {
@@ -57,15 +56,14 @@
     groupCards.push({ id: "students", name: "طلاب المجموعة الأولى (G1)", description: `${students.length} طالباً وطالبة`, icon: "students", color: "#578174", isStudents: true });
     if (data.schedule) groupCards.push({ ...data.schedule, id: "schedule", isSchedule: true });
     groupCards.push({ id: "homework", name: "الواجبات", description: "مواد الأسبوع وواجباتها حسب اليوم", icon: "homework", color: "#a48a58", isHomework: true });
-    groupCards.push({ id: "ai-tutor", name: "مِداد الدراسي", description: "رفيقك لشرح المحاضرات خطوة بخطوة", icon: "assistant", color: "#587f72", isAssistant: true });
     document.querySelector("#course-count").textContent = String(courses.length).padStart(2, "0");
 
     const renderCards = (items, target) => {
       if (!target) return;
       items.forEach((course, index) => {
         const card = document.createElement("a");
-        card.className = `course-card${course.isNotes ? " course-card-notes" : ""}${course.isSchedule ? " course-card-schedule" : ""}${course.isStudents ? " course-card-students" : ""}${course.isAssistant ? " course-card-assistant" : ""}${course.isHomework ? " course-card-homework" : ""}`;
-        card.href = course.isAssistant ? "lecture-tutor.html?mode=assistant" : course.isStudents ? "students.html" : course.isNotes ? "notes.html" : course.isSchedule ? "schedule.html" : course.isHomework ? "homework.html" : `subject.html?id=${encodeURIComponent(course.id)}`;
+        card.className = `course-card${course.isNotes ? " course-card-notes" : ""}${course.isSchedule ? " course-card-schedule" : ""}${course.isStudents ? " course-card-students" : ""}${course.isHomework ? " course-card-homework" : ""}`;
+        card.href = course.isStudents ? "students.html" : course.isNotes ? "notes.html" : course.isSchedule ? "schedule.html" : course.isHomework ? "homework.html" : `subject.html?id=${encodeURIComponent(course.id)}`;
         card.style.setProperty("--course-accent", course.isHomework ? "#c7ae78" : "#82937d");
         card.setAttribute("aria-label", `افتح ${course.name}`);
 
@@ -446,17 +444,6 @@
             option.append(translationPanel);
             bindTranslationFlow(translationStart, translationPanel, file);
           }
-          if (file.tutorId) {
-            const tutorLink = document.createElement("a");
-            tutorLink.className = "lecture-tutor-button";
-            tutorLink.href = `lecture-tutor.html?id=${encodeURIComponent(file.tutorId)}`;
-            tutorLink.setAttribute("aria-label", `شرح الملف: ${file.title || lecture.title}`);
-            tutorLink.append(makeIcon("assistant"));
-            const tutorLabel = document.createElement("span");
-            tutorLabel.textContent = "شرح الملف";
-            tutorLink.append(tutorLabel);
-            fileActions.append(tutorLink);
-          }
           fileList.append(option);
         });
         picker.append(summary, fileList);
@@ -517,17 +504,6 @@
           translationLabel.textContent = "ترجمة المحاضرة";
           translationStart.append(translationLabel);
           actions.append(translationStart);
-          if (lecture.tutorId) {
-            const tutorLink = document.createElement("a");
-            tutorLink.className = "lecture-tutor-button";
-            tutorLink.href = `lecture-tutor.html?id=${encodeURIComponent(lecture.tutorId)}`;
-            tutorLink.setAttribute("aria-label", `شرح المحاضرة: ${lecture.title}`);
-            tutorLink.append(makeIcon("assistant"));
-            const tutorLabel = document.createElement("span");
-            tutorLabel.textContent = "شرح المحاضرة";
-            tutorLink.append(tutorLabel);
-            actions.append(tutorLink);
-          }
           const translationPanel = createTranslationPanel();
           row.append(actions, translationPanel);
           bindTranslationFlow(translationStart, translationPanel, lecture);
@@ -650,18 +626,6 @@
     download.href = resource.url;
     if (resource.downloadName) download.download = resource.downloadName;
 
-    if (resource.tutorId) {
-      const actions = document.querySelector(".single-resource-actions");
-      const tutorLink = document.createElement("a");
-      tutorLink.className = "lecture-tutor-button";
-      tutorLink.href = `lecture-tutor.html?id=${encodeURIComponent(resource.tutorId)}`;
-      tutorLink.setAttribute("aria-label", `شرح ${resource.title}`);
-      tutorLink.append(makeIcon("assistant"));
-      const tutorLabel = document.createElement("span");
-      tutorLabel.textContent = "شرح المحاضرة";
-      tutorLink.append(tutorLabel);
-      actions.append(tutorLink);
-    }
 
     const translationStart = document.querySelector("#translation-start");
     const progressPanel = document.querySelector("#translation-progress-panel");

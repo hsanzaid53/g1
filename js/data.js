@@ -35,7 +35,6 @@ window.G1HubData = {
         downloadName: "Anatomy-Theory-and-Practical.pdf",
         translatedUrl: "files-translated/Anatomy/Anatomy-Theory-and-Practical.pdf",
         translatedDownloadName: "Anatomy-Theory-and-Practical-Arabic.pdf",
-        tutorId: "anatomy"
       }
     },
     {
@@ -61,7 +60,6 @@ window.G1HubData = {
               downloadName: "Medical-Surgical-Practical-Lecture-1-Hospital-Orientation.pdf",
               translatedUrl: "files-translated/Medical-Surgical-Nursing/Medical-Surgical-Practical-Lecture-1-Hospital-Orientation.pdf",
               translatedDownloadName: "Medical-Surgical-Practical-Lecture-1-Hospital-Orientation-Arabic.pdf",
-              tutorId: "medical-surgical-practical-1"
             },
             {
               number: 2,
@@ -71,7 +69,6 @@ window.G1HubData = {
               downloadName: "Medical-Surgical-Practical-Lecture-2-The-Nursing-Process.pdf",
               translatedUrl: "files-translated/Medical-Surgical-Nursing/Medical-Surgical-Practical-Lecture-2-The-Nursing-Process.pdf",
               translatedDownloadName: "Medical-Surgical-Practical-Lecture-2-The-Nursing-Process-Arabic.pdf",
-              tutorId: "medical-surgical-practical-2"
             },
             {
               number: 3,
@@ -81,7 +78,6 @@ window.G1HubData = {
               downloadName: "Medical-Surgical-Practical-Lecture-3-Glasgow-Coma-Scale-and-Oxygen-Therapy.pdf",
               translatedUrl: "files-translated/Medical-Surgical-Nursing/Medical-Surgical-Practical-Lecture-3-Glasgow-Coma-Scale-and-Oxygen-Therapy.pdf",
               translatedDownloadName: "Medical-Surgical-Practical-Lecture-3-Glasgow-Coma-Scale-and-Oxygen-Therapy-Arabic.pdf",
-              tutorId: "medical-surgical-practical-3"
             },
             {
               number: 4,
@@ -91,7 +87,6 @@ window.G1HubData = {
               downloadName: "Medical-Surgical-Practical-Lecture-4-Airway-Management.pdf",
               translatedUrl: "files-translated/Medical-Surgical-Nursing/Medical-Surgical-Practical-Lecture-4-Airway-Management-Arabic.pdf",
               translatedDownloadName: "Medical-Surgical-Practical-Lecture-4-Airway-Management-Arabic.pdf",
-              tutorId: "medical-surgical-practical-4"
             }
           ]
         },
@@ -110,7 +105,6 @@ window.G1HubData = {
               downloadName: "Medical-Surgical-Theory-Lecture-1-Concept-of-Health.pdf",
               translatedUrl: "files-translated/Medical-Surgical-Nursing/Medical-Surgical-Theory-Lecture-1-Concept-of-Health.pdf",
               translatedDownloadName: "Medical-Surgical-Theory-Lecture-1-Concept-of-Health-Arabic.pdf",
-              tutorId: "medical-surgical-theory-1"
             },
             {
               number: 2,
@@ -120,7 +114,6 @@ window.G1HubData = {
               downloadName: "Medical-Surgical-Theory-Lecture-2-Arteriosclerosis-and-Atherosclerosis.pdf",
               translatedUrl: "files-translated/Medical-Surgical-Nursing/Medical-Surgical-Theory-Lecture-2-Arteriosclerosis-and-Atherosclerosis.pdf",
               translatedDownloadName: "Medical-Surgical-Theory-Lecture-2-Arteriosclerosis-and-Atherosclerosis-Arabic.pdf",
-              tutorId: "medical-surgical-theory-2"
             },
             {
               number: 3,
@@ -130,7 +123,6 @@ window.G1HubData = {
               downloadName: "Medical-Surgical-Theory-Lecture-3-Myocardial-Infarction.pdf",
               translatedUrl: "files-translated/Medical-Surgical-Nursing/Medical-Surgical-Theory-Lecture-3-Myocardial-Infarction.pdf",
               translatedDownloadName: "Medical-Surgical-Theory-Lecture-3-Myocardial-Infarction-Arabic.pdf",
-              tutorId: "medical-surgical-theory-3"
             }
           ]
         }
@@ -151,7 +143,6 @@ window.G1HubData = {
           downloadName: "Medical-Terminology-Lectures-1-and-2.pdf",
           translatedUrl: "files-translated/Medical-Terminology/Medical-Terminology-Lectures-1-and-2.pdf",
           translatedDownloadName: "Medical-Terminology-Lectures-1-and-2-Arabic.pdf",
-          tutorId: "medical-terminology-lecture-1"
         },
         {
           number: 3,
@@ -161,7 +152,6 @@ window.G1HubData = {
           downloadName: "Medical-Terminology-Lecture-3-Organ-Systems-of-the-Body.pdf",
           translatedUrl: "files-translated/Medical-Terminology/Medical-Terminology-Lecture-3-Organ-Systems-of-the-Body.pdf",
           translatedDownloadName: "Medical-Terminology-Lecture-3-Organ-Systems-of-the-Body-Arabic.pdf",
-          tutorId: "medical-terminology-lecture-3"
         },
         {
           number: 4,
@@ -171,7 +161,6 @@ window.G1HubData = {
           downloadName: "Medical-Terminology-Lecture-4-Digestive-System.pdf",
           translatedUrl: "files-translated/Medical-Terminology/Medical-Terminology-Lecture-4-Digestive-System-Arabic.pdf",
           translatedDownloadName: "Medical-Terminology-Lecture-4-Digestive-System-Arabic.pdf",
-          tutorId: "medical-terminology-lecture-4"
         }
       ]
     },
@@ -194,7 +183,6 @@ window.G1HubData = {
             description: "مادة العملي كاملة في ملف PDF واحد.",
             url: "files/Microbiology/Microbiology-Practical-Complete.pdf",
             downloadName: "Microbiology-Practical-Complete.pdf",
-            tutorId: "microbiology-practical",
             translatedUrl: "files-translated/Microbiology/Microbiology-Practical-Complete.pdf",
             translatedDownloadName: "Microbiology-Practical-Complete-Arabic.pdf"
           }
@@ -212,7 +200,6 @@ window.G1HubData = {
               type: "PDF",
               url: "files/Microbiology/Microbiology-Theory-Lecture-1.pdf",
               downloadName: "Microbiology-Theory-Lecture-1.pdf",
-              tutorId: "microbiology-theory-1",
               translatedUrl: "files-translated/Microbiology/Microbiology-Theory-Lecture-1.pdf",
               translatedDownloadName: "Microbiology-Theory-Lecture-1-Arabic.pdf"
             },
@@ -222,7 +209,6 @@ window.G1HubData = {
               type: "PDF",
               url: "files/Microbiology/Microbiology-Theory-Lecture-2-Classification-of-Microorganisms-and-Viral-Diseases.pdf",
               downloadName: "Microbiology-Theory-Lecture-2-Classification-of-Microorganisms-and-Viral-Diseases.pdf",
-              tutorId: "microbiology-theory-2",
               translatedUrl: "files-translated/Microbiology/Microbiology-Theory-Lecture-2-Classification-of-Microorganisms-and-Viral-Diseases.pdf",
               translatedDownloadName: "Microbiology-Theory-Lecture-2-Classification-of-Microorganisms-and-Viral-Diseases-Arabic.pdf"
             },
@@ -232,7 +218,6 @@ window.G1HubData = {
               type: "PDF",
               url: "files/Microbiology/Microbiology-Theory-Lecture-3-Bacteriology-Sterilization-Culture-Media-and-Staining.pdf",
               downloadName: "Microbiology-Theory-Lecture-3-Bacteriology-Sterilization-Culture-Media-and-Staining.pdf",
-              tutorId: "microbiology-theory-3",
               translatedUrl: "files-translated/Microbiology/Microbiology-Theory-Lecture-3-Bacteriology-Sterilization-Culture-Media-and-Staining-Arabic.pdf",
               translatedDownloadName: "Microbiology-Theory-Lecture-3-Bacteriology-Sterilization-Culture-Media-and-Staining-Arabic.pdf"
             },
@@ -242,7 +227,6 @@ window.G1HubData = {
               type: "PDF",
               url: "files/Microbiology/Microbiology-Theory-Lecture-4-Bacterial-Growth-and-Growth-Inhibition.pdf",
               downloadName: "Microbiology-Theory-Lecture-4-Bacterial-Growth-and-Growth-Inhibition.pdf",
-              tutorId: "microbiology-theory-4",
               translatedUrl: "files-translated/Microbiology/Microbiology-Theory-Lecture-4-Bacterial-Growth-and-Growth-Inhibition-Arabic.pdf",
               translatedDownloadName: "Microbiology-Theory-Lecture-4-Bacterial-Growth-and-Growth-Inhibition-Arabic.pdf"
             },
@@ -252,7 +236,6 @@ window.G1HubData = {
               type: "PDF",
               url: "files/Microbiology/Microbiology-Theory-Lecture-5-Staphylococci-and-Streptococci.pdf",
               downloadName: "Microbiology-Theory-Lecture-5-Staphylococci-and-Streptococci.pdf",
-              tutorId: "microbiology-theory-5",
               translatedUrl: "files-translated/Microbiology/Microbiology-Theory-Lecture-5-Staphylococci-and-Streptococci.pdf",
               translatedDownloadName: "Microbiology-Theory-Lecture-5-Staphylococci-and-Streptococci-Arabic.pdf"
             },
@@ -262,7 +245,6 @@ window.G1HubData = {
               type: "PDF",
               url: "files/Microbiology/Microbiology-Theory-Lecture-6-Neisseria-and-Mycobacterium.pdf",
               downloadName: "Microbiology-Theory-Lecture-6-Neisseria-and-Mycobacterium.pdf",
-              tutorId: "microbiology-theory-6",
               translatedUrl: "files-translated/Microbiology/Microbiology-Theory-Lecture-6-Neisseria-and-Mycobacterium.pdf",
               translatedDownloadName: "Microbiology-Theory-Lecture-6-Neisseria-and-Mycobacterium-Arabic.pdf"
             },
@@ -272,7 +254,6 @@ window.G1HubData = {
               type: "PDF",
               url: "files/Microbiology/Microbiology-Theory-Lecture-7-Clostridia-Gas-Gangrene-and-Anthrax.pdf",
               downloadName: "Microbiology-Theory-Lecture-7-Clostridia-Gas-Gangrene-and-Anthrax.pdf",
-              tutorId: "microbiology-theory-7",
               translatedUrl: "files-translated/Microbiology/Microbiology-Theory-Lecture-7-Clostridia-Gas-Gangrene-and-Anthrax.pdf",
               translatedDownloadName: "Microbiology-Theory-Lecture-7-Clostridia-Gas-Gangrene-and-Anthrax-Arabic.pdf"
             }
@@ -304,7 +285,6 @@ window.G1HubData = {
               downloadName: "Biochemistry-Lecture-1-Introduction-Carbohydrates.pdf",
               translatedUrl: "files-translated/Biochemistry/Biochemistry-Lecture-1-Introduction-Carbohydrates-Arabic.pdf",
               translatedDownloadName: "Biochemistry-Lecture-1-Introduction-Carbohydrates-Arabic.pdf",
-              tutorId: "biochemistry-theory-lecture-1"
             },
             {
               number: 2,
@@ -314,7 +294,6 @@ window.G1HubData = {
               downloadName: "Biochemistry-Lecture-2-Enzymes.pdf",
               translatedUrl: "files-translated/Biochemistry/Biochemistry-Lecture-2-Enzymes-Arabic.pdf",
               translatedDownloadName: "Biochemistry-Lecture-2-Enzymes-Arabic.pdf",
-              tutorId: "biochemistry-theory-lecture-2"
             },
             {
               number: 3,
@@ -324,7 +303,6 @@ window.G1HubData = {
               downloadName: "Biochemistry-Lecture-3-Electrolytes.pdf",
               translatedUrl: "files-translated/Biochemistry/Biochemistry-Lecture-3-Electrolytes-Arabic.pdf",
               translatedDownloadName: "Biochemistry-Lecture-3-Electrolytes-Arabic.pdf",
-              tutorId: "biochemistry-theory-lecture-3",
             }
           ]
         },
@@ -347,7 +325,6 @@ window.G1HubData = {
                   downloadName: "Biochemistry-Practical-Lecture-1-Part-1.pdf",
                   translatedUrl: "files-translated/Biochemistry/Practical/Biochemistry-Practical-Lecture-1-Part-1.pdf",
                   translatedDownloadName: "Biochemistry-Practical-Lecture-1-Part-1-Arabic.pdf",
-                  tutorId: "biochemistry-practical-lecture-1-part-1"
                 },
                 {
                   title: "الملف الثاني - السلامة وجمع ونقل العينات",
@@ -356,7 +333,6 @@ window.G1HubData = {
                   downloadName: "Biochemistry-Practical-Lecture-1-Part-2.pdf",
                   translatedUrl: "files-translated/Biochemistry/Practical/Biochemistry-Practical-Lecture-1-Part-2.pdf",
                   translatedDownloadName: "Biochemistry-Practical-Lecture-1-Part-2-Arabic.pdf",
-                  tutorId: "biochemistry-practical-lecture-1-part-2"
                 }
               ]
             },
@@ -372,7 +348,6 @@ window.G1HubData = {
                   downloadName: "Biochemistry-Practical-Lecture-2-Blood-Withdrawal.pdf",
                   translatedUrl: "files-translated/Biochemistry/Practical/Biochemistry-Practical-Lecture-2-Blood-Withdrawal-Arabic.pdf",
                   translatedDownloadName: "Biochemistry-Practical-Lecture-2-Blood-Withdrawal-Arabic.pdf",
-                  tutorId: "biochemistry-practical-lecture-2"
                 }
               ]
             },
@@ -411,7 +386,6 @@ window.G1HubData = {
           downloadName: "Fundamentals-of-Nursing-Lecture-1.pdf",
           translatedUrl: "files-translated/Fundamentals-of-Nursing/Fundamentals-of-Nursing-Lecture-1.pdf",
           translatedDownloadName: "Fundamentals-of-Nursing-Lecture-1-Arabic.pdf",
-          tutorId: "fundamentals-lecture-1"
         },
         {
           number: 2,
@@ -421,7 +395,6 @@ window.G1HubData = {
           downloadName: "Fundamentals-of-Nursing-Lecture-2-Nursing-Process.pdf",
           translatedUrl: "files-translated/Fundamentals-of-Nursing/Fundamentals-of-Nursing-Lecture-2-Nursing-Process.pdf",
           translatedDownloadName: "Fundamentals-of-Nursing-Lecture-2-Nursing-Process-Arabic.pdf",
-          tutorId: "fundamentals-lecture-2"
         },
         {
           number: 3,
@@ -431,7 +404,6 @@ window.G1HubData = {
           downloadName: "Fundamentals-of-Nursing-Lecture-3-Vital-Signs.pdf",
           translatedUrl: "files-translated/Fundamentals-of-Nursing/Fundamentals-of-Nursing-Lecture-3-Vital-Signs-Arabic.pdf",
           translatedDownloadName: "Fundamentals-of-Nursing-Lecture-3-Vital-Signs-Arabic.pdf",
-          tutorId: "fundamentals-lecture-3"
         }
       ]
     },
