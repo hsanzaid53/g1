@@ -375,6 +375,21 @@ window.G1HubData = {
                   tutorId: "biochemistry-practical-lecture-2"
                 }
               ]
+            },
+            {
+              number: 3,
+              title: "فحص البول العام (General Urine Examination — GUE)",
+              type: "محاضرة عملية",
+              files: [
+                {
+                  title: "فحص البول العام (GUE)",
+                  pages: 6,
+                  url: "files/Biochemistry/Practical/Biochemistry-Practical-General-Urine-Examination-GUE.pdf",
+                  downloadName: "Biochemistry-Practical-General-Urine-Examination-GUE.pdf",
+                  translatedUrl: "files-translated/Biochemistry/Practical/Biochemistry-Practical-General-Urine-Examination-GUE-Arabic.pdf",
+                  translatedDownloadName: "Biochemistry-Practical-General-Urine-Examination-GUE-Arabic.pdf"
+                }
+              ]
             }
           ]
         }
