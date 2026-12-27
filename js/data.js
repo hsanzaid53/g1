@@ -387,7 +387,8 @@ window.G1HubData = {
                   url: "files/Biochemistry/Practical/Biochemistry-Practical-General-Urine-Examination-GUE.pdf",
                   downloadName: "Biochemistry-Practical-General-Urine-Examination-GUE.pdf",
                   translatedUrl: "files-translated/Biochemistry/Practical/Biochemistry-Practical-General-Urine-Examination-GUE-Arabic.pdf",
-                  translatedDownloadName: "Biochemistry-Practical-General-Urine-Examination-GUE-Arabic.pdf"
+                  translatedDownloadName: "Biochemistry-Practical-General-Urine-Examination-GUE-Arabic.pdf",
+                  isNew: true
                 }
               ]
             }
@@ -614,7 +615,6 @@ window.G1HubData = {
           downloadName: "English-Language-Lecture-2.pdf",
           exerciseSolutionsUnavailable: true,
           exerciseSolutionsMessage: "حل التمارين غير متوفر حالياً.",
-          isNew: true
         }
       ]
     }
@@ -682,11 +682,11 @@ window.G1HubData = {
   ],
   latestLectures: [
     {
-      course: "اللغة الإنجليزية",
-      lecture: "المحاضرة الثانية",
-      announcementLabel: "اللغة الإنجليزية · المحاضرة الثانية",
-      title: "Present Continuous · Has/Have · Disease Prevention and Healthy Living",
-      href: "subject.html?id=english-language"
+      course: "الكيمياء الحياتية العملي",
+      lecture: "فحص البول العام (GUE)",
+      announcementLabel: "الكيمياء الحياتية العملي · فحص البول العام (GUE)",
+      title: "المحاضرة العملية الجديدة",
+      href: "subject.html?id=biochemistry-practical#lecture-3"
     }
   ],
   notes: []
