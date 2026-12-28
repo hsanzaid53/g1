@@ -20,11 +20,21 @@
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="13.5" r="4.25"/><circle cx="12.5" cy="17.5" r="3.25"/><circle cx="35.5" cy="17.5" r="3.25"/><path d="M14.5 37c0-6.3 4.1-10.5 9.5-10.5s9.5 4.2 9.5 10.5M4.5 37c0-4.2 2.7-7.3 6.8-7.8m27.9 7.8c0-4.2-2.7-7.3-6.8-7.8M10 40h28"/></svg></span>
         <span class="brand-copy"><strong data-group-name>المجموعة الأولى</strong><small data-group-tagline>منصة طلبة التمريض</small></span>
       </a>
-      <a class="header-note-link" href="notes.html"><span class="note-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z"/><path d="M14 4v4h4M8.5 12h7m-7 3.5h7"/></svg></span>الملاحظات</a>
+      <button class="header-schedule-link" id="home-schedule-toggle" type="button" aria-controls="home-schedule"><span class="schedule-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M3.5 9.5h17M7.5 13h3m3 0h3m-9 4h3m3 0h3"/></svg></span>الجدول</button>
     </div>
   </header>
 
   <main class="home-main">
+    <dialog class="home-schedule-dialog" id="home-schedule" aria-labelledby="home-schedule-title">
+      <div class="home-schedule-heading">
+        <div><p class="eyebrow"><span></span> الفصل الأول · 2026–2027</p><h2 id="home-schedule-title">الجدول الأسبوعي</h2></div>
+        <button class="home-schedule-close" id="home-schedule-close" type="button" aria-label="إغلاق الجدول"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg><span>إغلاق</span></button>
+      </div>
+      <figure class="schedule-image-card">
+        <img id="schedule-preview-image" alt="الجدول الأسبوعي لمحاضرات المجموعة" loading="eager">
+        <figcaption><span class="schedule-image-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></svg></span><span>الجدول الأسبوعي للمجموعة</span></figcaption>
+      </figure>
+    </dialog>
     <a class="home-announcement" id="home-announcement" href="updates.html">
       <span class="home-announcement-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5v13m-5-5 5 5 5-5M4 19.5h16"/></svg></span>
       <span class="home-announcement-copy"><strong id="home-announcement-title">تم رفع محاضرة جديدة</strong><small id="home-announcement-summary">التمريض الباطني الجراحي العملي · المحاضرة الرابعة</small></span>
