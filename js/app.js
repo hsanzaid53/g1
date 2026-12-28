@@ -18,7 +18,6 @@
     arabic: '<path d="m14.6 4.1 5.3 5.3-9.4 9.4-5.8 1.3L6 14.3l8.6-8.6Z"/><path d="m13.1 5.6 5.3 5.3M4 12.8c2.1-1.2 3.7-.8 5.1.2 1.5 1.1 2.8 1.2 4.3.4M4 17.1c1.5-.8 2.7-.8 3.8-.3"/>',
     english: '<path d="M4 5.2h16v11.3H11l-4.2 3v-3H4V5.2Z"/><path d="m7.8 13 2.1-5.4L12 13m-3.5-1.5h2.8m3.1-1.3h2.1m-2.1 2.5h2.1"/>',
     exercise: '<path d="M5 5.2h2.6v2.6H5zM10 6.5h9m-14 3.9h2.6V13H5zm5 1.3h9m-14 3.9h2.6v2.6H5zm5 1.3h9"/>',
-    students: '<circle cx="9" cy="8" r="2.8"/><path d="M3.8 19.5a5.2 5.2 0 0 1 10.4 0m2.4-13.1a2.8 2.8 0 0 1 0 5.4m.8 2.1a4.7 4.7 0 0 1 3 4.4"/>',
     instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r=".8" fill="currentColor" stroke="none"/>',
     telegram: '<path d="m21.2 3.4-6.6 17.2-3.5-7.2-7.3-3.5 17.4-6.5Z"/><path d="m11.1 13.4 10.1-10"/>',
     homework: '<path d="M6 4.5h12v16H6zM9 3.5v3m6-3v3M6 8.5h12"/><path d="m8.7 12.2 1.2 1.2 2.1-2.3m1.8 1.3h2m-7.1 4.1h5.1"/>',
@@ -50,8 +49,6 @@
     if (!grid) return;
     const courses = data.subjects;
     const groupCards = [];
-    const students = Array.isArray(data.students) ? data.students : [];
-    groupCards.push({ id: "students", name: "طلاب المجموعة الأولى (G1)", description: `${students.length} طالباً وطالبة`, icon: "students", color: "#578174", isStudents: true });
     groupCards.push({ id: "homework", name: "الواجبات", description: "مواد الأسبوع وواجباتها حسب اليوم", icon: "homework", color: "#a48a58", isHomework: true });
     document.querySelector("#course-count").textContent = String(courses.length).padStart(2, "0");
 
@@ -59,8 +56,8 @@
       if (!target) return;
       items.forEach((course, index) => {
         const card = document.createElement("a");
-        card.className = `course-card${course.isStudents ? " course-card-students" : ""}${course.isHomework ? " course-card-homework" : ""}`;
-        card.href = course.isStudents ? "students.html" : course.isHomework ? "homework.html" : `subject.html?id=${encodeURIComponent(course.id)}`;
+        card.className = `course-card${course.isHomework ? " course-card-homework" : ""}`;
+        card.href = course.isHomework ? "homework.html" : `subject.html?id=${encodeURIComponent(course.id)}`;
         card.style.setProperty("--course-accent", course.isHomework ? "#c7ae78" : "#82937d");
         card.setAttribute("aria-label", `افتح ${course.name}`);
 
@@ -726,35 +723,6 @@
     });
   };
 
-  const renderStudents = () => {
-    const list = document.querySelector("#student-list");
-    if (!list) return;
-    const students = Array.isArray(data.students) ? data.students : [];
-    document.title = `طلاب المجموعة الأولى (G1) — ${data.site.groupName}`;
-    const count = document.querySelector("#student-count");
-    if (count) count.textContent = String(students.length).padStart(2, "0");
-
-    students.forEach((student, index) => {
-      const isDeveloper = student === "حسن زيد حياوي جعفر";
-      const row = document.createElement("li");
-      row.className = `student-row${isDeveloper ? " student-row-developer" : ""}`;
-      const number = document.createElement("span");
-      number.className = "student-number";
-      number.textContent = String(index + 1).padStart(2, "0");
-      const name = document.createElement("span");
-      name.className = "student-name";
-      name.textContent = student;
-      row.append(number, name);
-      if (isDeveloper) {
-        const badge = document.createElement("span");
-        badge.className = "student-role";
-        badge.textContent = "مطور المنصة";
-        row.append(badge);
-      }
-      list.append(row);
-    });
-  };
-
   const renderHomeSchedule = () => {
     if (!data.schedule) return;
     const dialog = document.querySelector("#home-schedule");
@@ -782,5 +750,4 @@
   if (page === "home") { renderHome(); renderHomeSchedule(); }
   if (page === "subject") renderSubject();
   if (page === "updates") renderLatestLectures();
-  if (page === "students") renderStudents();
 })();
