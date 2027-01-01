@@ -4,6 +4,43 @@
   const data = window.G1HubData;
   if (!data || !data.site || !Array.isArray(data.subjects)) return;
 
+  const applyAutoLectures = () => {
+    const autoLectures = window.G1HubAutoLectures;
+    if (!autoLectures || !Array.isArray(autoLectures.records)) return;
+
+    autoLectures.records.forEach((record) => {
+      const subject = data.subjects.find((item) => item.id === record.subjectId);
+      const target = record.branchId === "main"
+        ? subject
+        : subject?.sections?.find((section) => section.id === record.branchId);
+      if (!target || !record.lecture) return;
+      if (!Array.isArray(target.lectures)) target.lectures = [];
+
+      const existingIndex = target.lectures.findIndex((lecture) => Number(lecture.number) === Number(record.number));
+      if (existingIndex >= 0) target.lectures.splice(existingIndex, 1, record.lecture);
+      else target.lectures.push(record.lecture);
+      target.lectures.sort((left, right) => Number(left.number || 0) - Number(right.number || 0));
+    });
+
+    if (autoLectures.latest) {
+      data.subjects.forEach((subject) => {
+        [subject, ...(subject.sections || [])].forEach((branch) => {
+          (branch.lectures || []).forEach((lecture) => { delete lecture.isNew; });
+        });
+      });
+      const latest = autoLectures.latest;
+      const subject = data.subjects.find((item) => item.id === latest.subjectId);
+      const target = latest.branchId === "main"
+        ? subject
+        : subject?.sections?.find((section) => section.id === latest.branchId);
+      const lecture = target?.lectures?.find((item) => Number(item.number) === Number(latest.number));
+      if (lecture) lecture.isNew = true;
+      if (Array.isArray(data.latestLectures)) data.latestLectures = [latest.announcement];
+    }
+  };
+
+  applyAutoLectures();
+
   const iconPaths = {
     anatomy: '<circle cx="12" cy="5" r="2"/><path d="M8.4 10.2c1-.8 2.2-1.2 3.6-1.2s2.6.4 3.6 1.2l1.7 3.7-1.8.8-1.2-2v7.1h-2l-.3-4-.3 4h-2v-7.1l-1.2 2-1.8-.8 1.7-3.7Z"/><path d="M9.4 11.8h5.2"/>',
     care: '<path d="M6 4v5a5 5 0 0 0 10 0V4M4.5 4h3m7 0h3M11 14v1a4 4 0 0 0 4 4h1.5"/><circle cx="19" cy="19" r="2"/>',
@@ -340,11 +377,15 @@
       document.querySelector("#subject-parent-divider").hidden = false;
     }
 
+    const hasLectures = Array.isArray(subject.lectures) && subject.lectures.length > 0;
+
     if (subject.book) {
       renderRightsBook(subject.book);
       document.querySelector("#rights-resource").hidden = false;
-      document.querySelector(".lectures-section").hidden = true;
-      return;
+      if (!hasLectures) {
+        document.querySelector(".lectures-section").hidden = true;
+        return;
+      }
     }
 
     if (Array.isArray(subject.sections)) {
@@ -357,8 +398,10 @@
     if (subject.resource) {
       renderSingleResource(subject.resource);
       document.querySelector("#single-resource").hidden = false;
-      document.querySelector(".lectures-section").hidden = true;
-      return;
+      if (!hasLectures) {
+        document.querySelector(".lectures-section").hidden = true;
+        return;
+      }
     }
 
     const lectures = Array.isArray(subject.lectures) ? subject.lectures : [];
