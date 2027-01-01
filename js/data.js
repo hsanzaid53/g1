@@ -591,13 +591,5 @@ window.G1HubData = {
       ]
     }
   ],
-  latestLectures: [
-    {
-      course: "الكيمياء الحياتية العملي",
-      lecture: "فحص البول العام (GUE)",
-      announcementLabel: "الكيمياء الحياتية العملي · فحص البول العام (GUE)",
-      title: "المحاضرة العملية الجديدة",
-      href: "subject.html?id=biochemistry-practical#lecture-3"
-    }
-  ]
+  latestLectures: []
 };
