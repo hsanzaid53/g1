@@ -52,7 +52,7 @@
     }
 
     submitButton.disabled = true;
-    submitLabel.textContent = "جارٍ إرسال التسجيل...";
+    submitLabel.textContent = "جارٍ تأكيد التسجيل...";
     status.hidden = true;
 
     try {
@@ -81,7 +81,7 @@
       showStatus("ما وصل التسجيل. تأكد من الاتصال وحاول مرة ثانية.", true);
     } finally {
       submitButton.disabled = false;
-      submitLabel.textContent = "إرسال التسجيل";
+      submitLabel.textContent = "تأكيد التسجيل";
     }
   });
 })();
