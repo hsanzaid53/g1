@@ -301,3 +301,41 @@
   .trip-form-section .trip-registration-note { font-size: .63rem; }
   .trip-organizers-section { padding-top: 23px; }
 }
+
+.trip-maintenance-page {
+  display: grid;
+  place-items: center;
+  padding: 24px 18px;
+  background-color: #101617;
+  background-image: radial-gradient(ellipse at 50% 10%, rgba(86, 111, 73, .12), transparent 27rem);
+}
+.trip-maintenance-screen { width: min(100%, 590px); margin: auto; }
+.trip-maintenance-notice {
+  padding: clamp(25px, 6vw, 42px);
+  background: #192322;
+  border: 1px solid #414f47;
+  border-inline-start: 4px solid var(--trip-accent);
+}
+.trip-maintenance-heading { display: flex; align-items: center; gap: 13px; }
+.trip-maintenance-icon {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  display: grid;
+  place-items: center;
+  color: var(--trip-accent);
+  background: #222f25;
+  border: 1px solid #516144;
+}
+.trip-maintenance-icon svg { width: 22px; height: 22px; stroke-width: 1.7; }
+.trip-maintenance-label { color: #b9d66b; font-size: .75rem; font-weight: 730; }
+.trip-maintenance-notice h1 { margin: 25px 0 7px; color: #eef2e9; font-size: clamp(1.65rem, 5vw, 2.3rem); font-weight: 780; line-height: 1.4; }
+.trip-maintenance-notice p { margin: 0; color: #b0bbb2; font-size: .96rem; line-height: 1.9; }
+.trip-maintenance-footer { display: flex; align-items: center; gap: 10px; margin-top: 25px; padding-top: 15px; color: #89968d; border-top: 1px solid #35413d; font-size: .7rem; }
+.trip-maintenance-footer i { width: 5px; height: 5px; background: var(--trip-accent); }
+
+@media (max-width: 540px) {
+  .trip-maintenance-page { min-height: 100svh; padding: 18px 15px; }
+  .trip-maintenance-notice h1 { margin-top: 21px; }
+  .trip-maintenance-notice p { font-size: .85rem; }
+}
